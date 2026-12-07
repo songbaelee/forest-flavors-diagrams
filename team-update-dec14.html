@@ -60,6 +60,7 @@
   }
   .foot a.home{color:var(--text-secondary);text-decoration:none;}
   .foot a.home:hover{color:var(--blue);text-decoration:underline;}
+  .foot .pg{margin-left:14px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums;}
   .foot .draft{color:var(--amber);font-weight:600;}
   .note{font-size:12.5px;color:var(--text-secondary);font-style:italic;}
   .confirm{display:inline-block;font-size:10.5px;font-weight:600;font-style:normal;color:var(--amber);background:var(--amber-bg);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;}
@@ -154,7 +155,11 @@
   .rlist li.nocall .nm{color:var(--text-secondary);font-weight:400;}
   i.sl{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22a052;margin-right:8px;vertical-align:1px;}
   .rlist li .nm{display:flex;align-items:center;}
-  .legend3{display:flex;gap:18px;font-size:12px;color:var(--text-secondary);padding:4px 4px 0;}
+  .roster2 .rlist li{padding:8px 10px;margin:0 -10px;border-radius:6px;transition:opacity .35s ease, background .35s ease, box-shadow .35s ease;}
+  .roster2 .rlist li .nm{font-size:15.5px;font-weight:450;transition:font-weight .2s;}
+  .slide[data-s="1"] .roster2 li:not(.sl), .slide[data-s="2"] .roster2 li:not(.sl){opacity:.28;}
+  .slide[data-s="1"] .roster2 li.sl .nm, .slide[data-s="2"] .roster2 li.sl .nm{font-weight:700;}
+  .slide[data-s="2"] .roster2 li.rec{background:var(--green-bg);box-shadow:0 0 0 2px #22a052;}
 
   /* ---------- Slide 4: spectrum ---------- */
   .spec{position:relative;height:100%;}
@@ -178,7 +183,7 @@
   .pcard .pd{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.4;}
   .pcard.rec{border-color:#86d19e;box-shadow:0 0 0 3px var(--green-bg);}
   .pcard.faded.on{opacity:.6;}
-  .counter-arrow{position:relative;margin:22px 0 0;height:44px;}
+  .counter-arrow{position:relative;margin:12px 0 0;height:40px;}
   .counter-arrow .shaft{position:absolute;left:12%;right:4%;top:50%;height:3px;margin-top:-1.5px;background:var(--violet);}
   .counter-arrow .head{position:absolute;right:2%;top:50%;margin-top:-10px;border-left:18px solid var(--violet);border-top:10px solid transparent;border-bottom:10px solid transparent;}
   .counter-arrow .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--violet-bg);color:var(--violet);font-size:14px;font-weight:650;padding:6px 14px;border-radius:999px;border:1px solid #d9d0f0;white-space:nowrap;}
@@ -308,9 +313,12 @@
   .next li:last-child{border-bottom:none;}
   .next li b{font-size:13px;color:var(--blue);font-weight:700;padding-top:2px;}
 
+  .foot .parked{margin-left:14px;color:var(--violet);font-weight:700;}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
+  body.exporting:not(.show-parked) .slide[data-parked]{display:none!important;}
   body.exporting .slide{display:flex;position:relative;inset:auto;height:720px;margin-bottom:10px;}
 
   @media print{
@@ -321,6 +329,7 @@
     #stage{transform:none!important;width:1280px;height:auto;zoom:0.999;}
     .slide{display:flex!important;position:relative;inset:auto;height:720px;border:none;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;}
     .step{opacity:1!important;transform:none!important;}
+    body:not(.show-parked) .slide[data-parked]{display:none!important;}
     .dim-later.dimmed{opacity:1!important;}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
@@ -362,47 +371,45 @@
 <section class="slide" data-title="How we got here">
   <p class="kicker">1 &middot; How we got here</p>
   <h2>From a broad landscape to two recommended partners</h2>
-  <p class="sub">Two turning points: settling on three options, and replacing a formal RFP with targeted partnership conversations.</p>
+  <p class="sub">How the partner search unfolded.</p>
   <div class="body">
     <div class="tl">
-      <div class="tl-legend"><span class="lg-m">Milestone</span><span class="lg-p">Change of course</span></div>
       <div class="tl-line"></div>
       <div class="tl-grid">
         <div class="tl-item up step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Apr &ndash; Sep</b><strong>Landscape calls</strong>Learning calls with funds, INGO investors and advisors</div></div>
-        <div class="tl-item down pivot step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Oct 6</b><strong>Three options</strong>Julie, Shaun, Jim and Songbae: hire an advisor, invest in a fund, or invest in Aceli&rsquo;s wholesale facility. Plan: a two-stage RFP</div></div>
-        <div class="tl-item up pivot step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Oct 20</b><strong>RFP dropped</strong>Instead: prioritized outreach to 4&ndash;5 organizations for partnership development</div></div>
+        <div class="tl-item down step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Oct 6</b><strong>Three options</strong>Julie, Shaun, Jim and Songbae: hire an advisor, invest in a fund, or invest in Aceli&rsquo;s wholesale facility. Plan: a two-stage RFP</div></div>
+        <div class="tl-item up step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Oct 20</b><strong>RFP dropped</strong>Instead: prioritized outreach to 4&ndash;5 organizations for partnership development</div></div>
         <div class="tl-item down step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Oct 26</b><strong>Shortlist of five</strong>Aceli, Miarakap, I&amp;P, SIDI, Agri Frontier</div></div>
         <div class="tl-item up step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Nov 2</b><strong>Countries</strong>Round 1: Uganda and Madagascar. Round 2: Tanzania</div></div>
         <div class="tl-item down step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Nov 16 &ndash; 30</b><strong>Five first-round calls</strong>Miarakap (16), Aceli (17), I&amp;P (18), SIDI (19), Agri Frontier (30)</div></div>
-        <div class="tl-item up step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Late Nov</b><strong>Recommendation</strong>Aceli in Uganda, SIDI in Madagascar. Miarakap declines in writing</div></div>
+        <div class="tl-item up step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Late Nov</b><strong>Recommendation</strong>Aceli in Uganda, SIDI in Madagascar</div></div>
         <div class="tl-item down now step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Dec 14</b><strong>Today</strong>Update to this group and your questions</div></div>
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 3. Everyone we talked to ===================== -->
-<section class="slide" data-title="Everyone we talked to">
+<section class="slide" data-title="Everyone we talked to" data-steps="2">
   <p class="kicker">2 &middot; Who we talked to</p>
   <h2>Everyone we talked to</h2>
-  <p class="sub">17 organizations across the landscape, April to November 2026. Five became partnership conversations.</p>
+  <p class="sub">14 organizations, April to November 2026. Five became partnership conversations.</p>
   <div class="body">
     <div class="roster2">
       <div class="gcol">
         <div class="grp-card">
-          <h3>Local and regional fund managers</h3>
+          <h3>Local and regional lenders and fund managers</h3>
           <ul class="rlist">
-            <li><span class="nm"><i class="sl"></i>Miarakap</span><span class="when">Madagascar &middot; Jun, Nov</span></li>
-            <li><span class="nm"><i class="sl"></i>Agri Frontier</span><span class="when">East Africa &middot; Apr, Nov</span></li>
-            <li class="nocall"><span class="nm">Pearl Capital Partners<span class="confirm">confirm</span></span><span class="when">Uganda &middot; no call</span></li>
-            <li class="nocall"><span class="nm">Balloon Ventures<span class="confirm">confirm</span></span><span class="when">Uganda &middot; no call</span></li>
+            <li class="sl"><span class="nm">Miarakap</span></li>
+            <li class="sl"><span class="nm">Agri Frontier</span></li>
+            <li><span class="nm">Balloon Ventures</span></li>
           </ul>
         </div>
         <div class="grp-card">
           <h3>Wholesale lending through banks</h3>
           <ul class="rlist">
-            <li><span class="nm"><i class="sl"></i>Aceli Africa</span><span class="when">Uganda &middot; Jun, Nov</span></li>
+            <li class="sl rec"><span class="nm">Aceli Africa</span></li>
           </ul>
         </div>
       </div>
@@ -410,13 +417,11 @@
         <div class="grp-card">
           <h3>International impact lenders and investors</h3>
           <ul class="rlist">
-            <li><span class="nm"><i class="sl"></i>SIDI</span><span class="when">Global &middot; Nov</span></li>
-            <li><span class="nm"><i class="sl"></i>I&amp;P</span><span class="when">Pan-Africa &middot; Jun, Nov</span></li>
-            <li><span class="nm">CFC / ACT Fund</span><span class="when">Global &middot; Jun</span></li>
-            <li><span class="nm">GIF</span><span class="when">Global &middot; Sep</span></li>
-            <li><span class="nm">Oikocredit<span class="confirm">confirm</span></span><span class="when">Global &middot; Nov</span></li>
-            <li class="nocall"><span class="nm">Kampani<span class="confirm">confirm</span></span><span class="when">Global &middot; no call</span></li>
-            <li class="nocall"><span class="nm">Root Capital</span><span class="when">Global &middot; no response</span></li>
+            <li class="sl rec"><span class="nm">SIDI</span></li>
+            <li class="sl"><span class="nm">I&amp;P</span></li>
+            <li><span class="nm">CFC / ACT Fund</span></li>
+            <li><span class="nm">GIF</span></li>
+            <li><span class="nm">Oikocredit</span></li>
           </ul>
         </div>
       </div>
@@ -424,23 +429,22 @@
         <div class="grp-card">
           <h3>Investment arms of NGOs</h3>
           <ul class="rlist">
-            <li><span class="nm">Heifer Impact Capital</span><span class="when">Jul</span></li>
-            <li><span class="nm">One Acre Ventures</span><span class="when">Jun</span></li>
-            <li><span class="nm">Ground Up Investing (Corus)</span><span class="when">May, Jun</span></li>
+            <li><span class="nm">Heifer Impact Capital</span></li>
+            <li><span class="nm">One Acre Ventures</span></li>
+            <li><span class="nm">Ground Up Investing (Corus)</span></li>
           </ul>
         </div>
         <div class="grp-card">
           <h3>Other</h3>
           <ul class="rlist">
-            <li><span class="nm">Vula</span><span class="when">SME matching &middot; Jul</span></li>
-            <li><span class="nm">Ecotierra<span class="confirm">confirm</span></span><span class="when">Jun</span></li>
+            <li><span class="nm">Vula</span></li>
+            <li><span class="nm">Ecotierra</span></li>
           </ul>
         </div>
-        <div class="legend3"><span><i class="sl"></i>Shortlisted</span><span class="nocall-k">Grey: reviewed, no call</span></div>
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT &middot; list compiled from call logs</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 4. Spectrum ===================== -->
@@ -451,7 +455,7 @@
   <div class="body">
     <div class="spec">
       <div class="poles">
-        <div class="pole left step" data-step="1"><h3>Hire an advisor</h3><p>How donors usually work. CRS keeps control, pays fees from grants, and carries the risk.</p></div>
+        <div class="pole left step" data-step="1"><h3>Hire an advisor</h3><p>How donors usually work. CRS pays the advisor from grants and keeps control. No investment at risk.</p></div>
         <div class="pole mid step" data-step="2"><h3>Invest and advise</h3><p>What Forest Flavors is asking for. Rarely done.</p></div>
         <div class="pole right step" data-step="1"><h3>Invest in a fund</h3><p>How investors usually work. The manager decides; CRS gets its money back, with less say.</p></div>
       </div>
@@ -471,15 +475,15 @@
           <div class="pcard step" data-step="4" style="border-color:#d9d0f0"><div class="pn">ABC Fund <span class="tag" style="background:var(--violet-bg);color:var(--violet)">I&amp;P offer</span></div><div class="pd">Agri-SME debt fund with a Madagascar earmark</div></div>
         </div>
       </div>
-      <div class="counter-arrow step" data-step="4"><div class="shaft"></div><div class="head"></div><div class="lbl">Miarakap and I&amp;P both said: just invest in our fund</div></div>
+      <div class="counter-arrow step" data-step="4"><div class="shaft"></div><div class="head"></div><div class="lbl">Miarakap and I&amp;P both pointed us to their funds</div></div>
       <div class="spec-note step" data-step="5"><b>For CRS, both recommendations are new.</b> In Uganda we give up loan-level control, which is normal for investors but not for us. In Madagascar we try the hybrid with a partner that has done it once before.</div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 5. Swimlane ===================== -->
-<section class="slide" data-title="Why this is unusual: who does what">
+<section class="slide" data-title="Why this is unusual: who does what" data-parked>
   <p class="kicker">3 &middot; Why this is unusual</p>
   <h2>Who does what, in each model</h2>
   <p class="sub">In the usual models, the same party that finds the deal also decides on it and lives with the result. Our ask splits them.</p>
@@ -496,7 +500,7 @@
         <div class="cell c-adv step" data-step="1"><b>Advisor</b><small>on CRS&rsquo;s brief</small></div>
         <div class="cell c-crs step" data-step="1"><b>CRS</b><small>advisor recommends</small></div>
         <div class="cell c-adv step" data-step="1"><b>Advisor</b><small>paid from grants</small></div>
-        <div class="cell c-crs step" data-step="1"><b>CRS</b><small>all of them</small></div>
+        <div class="cell step" data-step="1" style="background:var(--surface-2)"><b>None</b><small>grant money, not repaid</small></div>
       </div>
 
       <div class="lane-row">
@@ -520,11 +524,11 @@
       <div class="box"><b>And it is small</b>Fees on about $2M per country must pay for the whole job: diligence, servicing, currency, reporting.</div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 6. In their words ===================== -->
-<section class="slide" data-title="In their words">
+<section class="slide" data-title="In their words" data-parked>
   <p class="kicker">3 &middot; Why this is unusual</p>
   <h2>What experienced managers told us</h2>
   <p class="sub">Two of the five shortlisted partners steered us toward investing in their funds instead.</p>
@@ -549,19 +553,20 @@
           <li>Invest in ABC Fund, its agri-SME debt fund, with an earmark for Madagascar</li>
           <li>CRS can refer its SMEs, but the fund keeps the final say</li>
           <li>Or go straight to its local fund managers: Miarakap in Madagascar, Inua Capital in Uganda</li>
+          <li>Still open to discussing an advisory role</li>
         </ul>
         <div class="offer"><b>Their offer:</b> ABC Fund with a geographic earmark. Debt only; small tickets; strong impact focus.</div>
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 7. Shortlist pros/cons ===================== -->
 <section class="slide" data-title="The five we shortlisted">
   <p class="kicker">4 &middot; The shortlist</p>
   <h2>The five we shortlisted</h2>
-  <p class="sub">Compared on trust, cost, local presence and fit with what we are asking. No scoring: the differences are clear enough.</p>
+  <p class="sub">Compared on trust, cost, local presence and fit with what we are asking.</p>
   <div class="body">
     <div class="short5">
       <div class="scard rec">
@@ -604,7 +609,7 @@
           <li class="m">Highest cost; slower to move</li>
           <li class="m">An extra layer between CRS and the SMEs</li>
         </ul>
-        <div class="st"><span class="tag out">Fallback</span><br>Suggested ABC Fund, or going direct to its local funds</div>
+        <div class="st"><span class="tag out">Unlikely</span><br>We prefer working directly with partners in-country</div>
       </div>
       <div class="scard">
         <h3>Agri Frontier</h3><div class="geo">Kenya, Uganda, Tanzania</div>
@@ -618,14 +623,14 @@
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 8. Recommendation ===================== -->
 <section class="slide" data-title="Recommendation">
   <p class="kicker">5 &middot; Our recommendation</p>
   <h2>Start with Aceli in Uganda and SIDI in Madagascar</h2>
-  <p class="sub">Two different models, so we learn from both: in one CRS invests and steps back; in the other CRS invests and stays involved.</p>
+  <p class="sub">Two different models, so we learn from both: in Uganda CRS influences where the money goes; in Madagascar CRS has more direct control.</p>
   <div class="body">
     <div class="recs">
       <div class="rcard step" data-step="1">
@@ -655,11 +660,11 @@
     <div class="notnow step" data-step="3">
       <div class="nn"><b>Agri Frontier</b>No Madagascar presence yet; keep on the radar</div>
       <div class="nn"><b>Miarakap</b>Declined; its fund is an option for larger companies</div>
-      <div class="nn"><b>I&amp;P</b>Fallback, or a later option to cover several countries</div>
+      <div class="nn"><b>I&amp;P</b>Unlikely; we prefer working directly with partners in-country</div>
       <div class="nn"><b>Tanzania</b>Round 2; no partner identified yet</div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 9. Uganda structure ===================== -->
@@ -702,7 +707,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 10. Madagascar structure ===================== -->
@@ -727,8 +732,8 @@
           <div class="node sme step" data-step="1"><h4>Agri-SMEs and co-ops</h4><p>Vanilla, spices and other tree crops</p></div>
         </div>
         <div class="opts">
-          <div class="opt fit step" data-step="3"><h4>Option A &middot; Lend alongside</h4>CRS money is lent through the facility, with SIDI co-lending deal by deal where it can. Borrower pays ~5%; SIDI&rsquo;s fee ~2%; ~3% net to CRS.<span class="why">Works even at SIDI&rsquo;s Madagascar limit</span></div>
-          <div class="opt step" data-step="3"><h4>Option B &middot; Guarantee (Ethiquable model)</h4>CRS guarantees 50% of each loan; SIDI lends from its own balance sheet and charges fees. Joint committee.<span class="why neg">Limited by SIDI&rsquo;s Madagascar exposure</span></div>
+          <div class="opt fit step" data-step="3"><h4>How the money works</h4>CRS money is lent through the facility, with SIDI co-lending deal by deal where it can. Borrower pays ~5%; SIDI&rsquo;s fee ~2%; ~3% net to CRS.<span class="why">Works even at SIDI&rsquo;s Madagascar limit</span></div>
+          <div class="opt step" data-step="3"><h4>Precedent: Ethiquable</h4>SIDI already runs a facility where a partner brings its suppliers and guarantees 50% of each loan, while SIDI lends and manages. A guarantee is something we can discuss.</div>
         </div>
       </div>
       <div class="side">
@@ -746,7 +751,7 @@
       </div>
     </div>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 <!-- ===================== 11. Questions ===================== -->
@@ -760,7 +765,7 @@
       <li><b>Feb &ndash; Mar</b><span>Social Ventures board</span></li>
     </ul>
   </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span class="draft">DRAFT</span></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
 </div>
@@ -770,7 +775,7 @@
   <div id="progress"></div>
   <div class="grp">
     <a href="index.html">&larr; Contents</a>
-    <span class="hint">&larr; &rarr; or click to advance &middot; F for full screen</span>
+    <span class="hint">&larr; &rarr; or click to advance &middot; F full screen &middot; P show parked slides</span>
   </div>
   <div class="grp">
     <button type="button" id="prevBtn" aria-label="Previous">&lsaquo;</button>
@@ -785,51 +790,69 @@
 
 <script>
 (function(){
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var all = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var stage = document.getElementById('stage');
   var viewport = document.getElementById('viewport');
   var counter = document.getElementById('counter');
   var progress = document.getElementById('progress');
-  var maxSteps = slides.map(function(s){
-    var m = 0;
-    s.querySelectorAll('.step').forEach(function(el){ m = Math.max(m, +el.dataset.step || 0); });
+  var showParked = false;
+  function maxOf(el){
+    var m = +el.dataset.steps || 0;
+    el.querySelectorAll('.step').forEach(function(x){ m = Math.max(m, +x.dataset.step || 0); });
     return m;
-  });
-  var i = 0, s = 0;
+  }
+  all.forEach(function(el){ el._max = maxOf(el); });
+  function vis(){ return all.filter(function(el){ return showParked || !el.hasAttribute('data-parked'); }); }
+  var cur = all[0], s = 0;
 
+  function setStep(el, n){
+    el.dataset.s = n;
+    el.querySelectorAll('.step').forEach(function(x){ x.classList.toggle('on', (+x.dataset.step || 0) <= n); });
+  }
   function render(){
-    slides.forEach(function(el, k){ el.classList.toggle('active', k === i); });
-    slides[i].querySelectorAll('.step').forEach(function(el){
-      el.classList.toggle('on', (+el.dataset.step || 0) <= s);
+    var v = vis();
+    if (v.indexOf(cur) === -1) cur = v[0];
+    var idx = v.indexOf(cur);
+    all.forEach(function(el){ el.classList.toggle('active', el === cur); });
+    setStep(cur, s);
+    v.forEach(function(el, k){
+      var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1;
+      var foot = el.querySelector('.foot > span:last-child');
+      if (foot && el.hasAttribute('data-parked') && !foot.querySelector('.parked')){
+        var b = document.createElement('span'); b.className = 'parked'; b.textContent = 'PARKED'; foot.insertBefore(b, foot.firstChild);
+      }
     });
-    counter.textContent = (i + 1) + ' / ' + slides.length;
-    progress.style.width = ((i + 1) / slides.length * 100) + '%';
-    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+    counter.textContent = (idx + 1) + ' / ' + v.length;
+    progress.style.width = ((idx + 1) / v.length * 100) + '%';
+    var h = '#' + (idx + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
   }
   function next(){
-    if (s < maxSteps[i]) s++;
-    else if (i < slides.length - 1){ i++; s = 0; }
+    var v = vis(), idx = v.indexOf(cur);
+    if (s < cur._max) s++;
+    else if (idx < v.length - 1){ cur = v[idx + 1]; s = 0; }
     render();
   }
   function prev(){
+    var v = vis(), idx = v.indexOf(cur);
     if (s > 0) s--;
-    else if (i > 0){ i--; s = maxSteps[i]; }
+    else if (idx > 0){ cur = v[idx - 1]; s = cur._max; }
     render();
   }
-  function go(k){ i = Math.max(0, Math.min(slides.length - 1, k)); s = 0; render(); }
+  function goEl(el){ cur = el; s = 0; render(); }
 
   function fit(){
     var w = viewport.clientWidth - 32, h = viewport.clientHeight - 32;
-    var k = Math.min(w / 1280, h / 720);
-    stage.style.transform = 'scale(' + k + ')';
+    stage.style.transform = 'scale(' + Math.min(w / 1280, h / 720) + ')';
   }
 
   document.addEventListener('keydown', function(e){
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
     if (['ArrowRight','PageDown',' ','Enter'].indexOf(e.key) !== -1){ e.preventDefault(); next(); }
     else if (['ArrowLeft','PageUp','Backspace'].indexOf(e.key) !== -1){ e.preventDefault(); prev(); }
-    else if (e.key === 'Home'){ go(0); }
-    else if (e.key === 'End'){ i = slides.length - 1; s = maxSteps[i]; render(); }
+    else if (e.key === 'Home'){ goEl(vis()[0]); }
+    else if (e.key === 'End'){ var v = vis(); cur = v[v.length - 1]; s = cur._max; render(); }
+    else if (e.key === 'p' || e.key === 'P'){ showParked = !showParked; document.body.classList.toggle('show-parked', showParked); render(); }
     else if (e.key === 'f' || e.key === 'F'){
       if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
       else document.exitFullscreen && document.exitFullscreen();
@@ -837,7 +860,7 @@
   });
   viewport.addEventListener('click', function(e){
     var g = e.target.closest('[data-go]');
-    if (g){ e.preventDefault(); go(+g.dataset.go - 1); return; }
+    if (g){ e.preventDefault(); goEl(all[+g.dataset.go - 1]); return; }
     if (e.target.closest('a,button')) return;
     var r = viewport.getBoundingClientRect();
     if (e.clientX - r.left < r.width * 0.25) prev(); else next();
@@ -847,22 +870,20 @@
   document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
 
   document.getElementById('txtBtn').addEventListener('click', function(){
+    var keep = s;
     document.body.classList.add('exporting');
     var out = ['Forest Flavors — Team update, December 14, 2026 (draft)', 'Exported ' + new Date().toISOString().slice(0,10), ''];
-    slides.forEach(function(el, k){
-      var steps = el.querySelectorAll('.step');
-      var prevState = Array.prototype.map.call(steps, function(x){ return x.classList.contains('on'); });
-      steps.forEach(function(x){ x.classList.add('on'); });
+    vis().forEach(function(el, k){
+      setStep(el, el._max);
       var foot = el.querySelector('.foot');
       if (foot) foot.style.display = 'none';
       var text = el.innerText.replace(/\n{3,}/g, '\n\n').trim();
       if (foot) foot.style.display = '';
-      steps.forEach(function(x, n){ x.classList.toggle('on', prevState[n]); });
-      out.push('==================== Slide ' + (k + 1) + ': ' + (el.dataset.title || '') + ' ====================');
+      out.push('==================== Slide ' + (k + 1) + ': ' + (el.dataset.title || '') + (el.hasAttribute('data-parked') ? ' (parked)' : '') + ' ====================');
       out.push(text, '');
     });
     document.body.classList.remove('exporting');
-    render();
+    s = keep; render();
     var blob = new Blob([out.join('\n')], {type:'text/plain;charset=utf-8'});
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -872,11 +893,11 @@
   });
 
   window.addEventListener('resize', fit);
-  window.addEventListener('beforeprint', function(){ slides.forEach(function(el){ el.querySelectorAll('.step').forEach(function(x){ x.classList.add('on'); }); }); });
+  window.addEventListener('beforeprint', function(){ vis().forEach(function(el, k){ setStep(el, el._max); var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1; }); });
   window.addEventListener('afterprint', render);
 
-  var h = parseInt(location.hash.slice(1), 10);
-  if (h >= 1 && h <= slides.length) i = h - 1;
+  var h = parseInt(location.hash.slice(1), 10), v0 = vis();
+  if (h >= 1 && h <= v0.length) cur = v0[h - 1];
   fit(); render();
 })();
 </script>
