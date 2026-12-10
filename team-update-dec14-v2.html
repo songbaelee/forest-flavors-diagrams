@@ -343,6 +343,12 @@
   .fcard .fn{width:34px;height:34px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
   .fcard h3{font-size:18px;margin:0 0 8px;}
   .fcard p{font-size:15px;line-height:1.5;color:var(--text-secondary);margin:0;}
+  .vcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);}
+  .vcards svg{max-width:100%;height:auto;}
+  .vcard{border:1px solid var(--border);border-radius:12px;padding:26px 14px 30px;display:flex;flex-direction:column;align-items:center;}
+  .vcard h3{font-size:19px;margin:0 0 14px;text-align:center;align-self:stretch;}
+  .vcard .fn{width:34px;height:34px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .vcards svg text{font-family:inherit;}
   table.crit{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;}
   .crit th,.crit td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;}
   .crit tbody th,.crit tfoot th{text-align:left;font-weight:650;font-size:14.5px;width:300px;}
@@ -587,13 +593,46 @@
 <section class="slide" data-title="Why this is unusual: four reasons">
   <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>Why most partners do not do this</h2>
-  <p class="sub">Four things make our ask unusual for an experienced lender.</p>
   <div class="body">
-    <div class="four">
-      <div class="fcard step" data-step="1"><div class="fn">1</div><h3>Two roles in one</h3><p>Investors are usually hands-off. Advisors are hands-on. We are asking one partner to be both, for the same client.</p></div>
-      <div class="fcard step" data-step="2"><div class="fn">2</div><h3>Small size</h3><p>Funds are usually $30&ndash;100M, so fees pay for the team. At about $2M per country, staff costs are hard to cover from the returns.</p></div>
-      <div class="fcard step" data-step="3"><div class="fn">3</div><h3>The investor brings the deals</h3><p>Managers usually find their own deals. Here CRS would bring most of them, from Forest Flavors programs.</p></div>
-      <div class="fcard step" data-step="4"><div class="fn">4</div><h3>Who decides?</h3><p>If a partner manages only our money, on deals we bring, it has to be clear who makes the final call on each loan.</p></div>
+    <div class="vcards">
+      <div class="vcard step" data-step="1"><div class="fn">1</div><h3>Two roles in one</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="cl220"><circle cx="90" cy="80" r="60"/></clipPath></defs>
+  <circle cx="90" cy="80" r="60" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <circle cx="150" cy="80" r="60" fill="#e6f4f2" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="58" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">Invest</text>
+  <text x="182" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#0F766E">Advise</text>
+  <g><circle cx="150" cy="80" r="60" fill="#fde68a" clip-path="url(#cl220)"/>
+  <text x="120" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">Both</text></g>
+</svg></div>
+      <div class="vcard step" data-step="2"><div class="fn">2</div><h3>Small size</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <line x1="20" y1="140" x2="220" y2="140" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="45" y="30" width="60" height="110" rx="3" fill="#e5e7eb"/>
+  <text x="75" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7280">$20&#8211;50M</text>
+  <text x="75" y="156" text-anchor="middle" font-size="11" fill="#6b7280">Fund minimum</text>
+  <g><rect x="135" y="135" width="60" height="5" rx="1.5" fill="#B45309"/>
+  <text x="165" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">~$2M</text>
+  <text x="165" y="156" text-anchor="middle" font-size="11" fill="#B45309">Per country</text></g>
+</svg></div>
+      <div class="vcard step" data-step="3"><div class="fn">3</div><h3>CRS brings deals</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g><line x1="84" y1="80" x2="150" y2="80" stroke="#B45309" stroke-width="2"/>
+  <path d="M150 74 L158 80 L150 86 Z" fill="#B45309"/>
+  <rect x="94" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="113" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="132" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <text x="120" y="102" text-anchor="middle" font-size="11" fill="#B45309">Deals</text></g>
+</svg></div>
+      <div class="vcard step" data-step="4"><div class="fn">4</div><h3>Who decides?</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g><text x="120" y="100" text-anchor="middle" font-size="58" font-weight="700" fill="#B45309">?</text>
+  <text x="120" y="130" text-anchor="middle" font-size="11" fill="#B45309">Final call on each loan</text></g>
+</svg></div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
