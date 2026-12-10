@@ -413,7 +413,8 @@
   .spec.big .attr{margin-top:14px;}
   .spec.big .attr span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);}
   .spec.big .attr b{display:block;font-size:20px;font-weight:600;margin-top:2px;}
-  .spec.big .pole.mid .attr b{color:var(--amber);}
+  .spec.big .pole.mid h3,.spec.big .pole.mid .attr b{color:var(--text-primary);transition:color .35s ease;}
+  .slide[data-s="4"] .spec.big .pole.mid h3,.slide[data-s="4"] .spec.big .pole.mid .attr b{color:var(--amber);}
 
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
@@ -533,11 +534,11 @@
   <div class="body">
     <div class="spec big">
       <div class="poles">
-        <div class="pole left step" data-step="1"><h3>Hire an advisor</h3><div class="attr"><span>CRS money</span><b>Grant</b></div><div class="attr"><span>Who picks the SMEs</span><b>CRS</b></div></div>
-        <div class="pole mid step" data-step="2"><h3>Invest and advise</h3><div class="attr"><span>CRS money</span><b>Invested</b></div><div class="attr"><span>Who picks the SMEs</span><b>CRS and partner</b></div></div>
-        <div class="pole right step" data-step="1"><h3>Invest in a fund</h3><div class="attr"><span>CRS money</span><b>Invested</b></div><div class="attr"><span>Who picks the SMEs</span><b>Fund manager</b></div></div>
+        <div class="pole left"><h3 class="step" data-step="1">Hire an advisor</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Grant</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>CRS</b></div></div>
+        <div class="pole mid"><h3 class="step" data-step="1">Invest and advise</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Invested</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>CRS and partner</b></div></div>
+        <div class="pole right"><h3 class="step" data-step="1">Invest in a fund</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Invested</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>Fund manager</b></div></div>
       </div>
-      <div class="bar step" data-step="1"><div class="midzone step" data-step="2"></div></div>
+      <div class="bar step" data-step="1"><div class="midzone step" data-step="4"></div></div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
