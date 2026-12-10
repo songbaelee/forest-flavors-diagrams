@@ -364,6 +364,20 @@
   .crit-legend{margin-top:10px;display:flex;gap:18px;font-size:12.5px;color:var(--text-secondary);}
   .qnote{font-size:15px;line-height:1.5;color:var(--text-secondary);margin-top:22px;max-width:440px;}
 
+  .ml{display:flex;align-items:center;justify-content:center;height:100%;padding-bottom:30px;}
+  .mnode{width:270px;height:170px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:none;}
+  .mnode h3{font-size:24px;margin:0;line-height:1.2;}
+  .mnode p{font-size:15px;margin:8px 0 0;color:var(--text-secondary);}
+  .mnode.sv{background:var(--blue-bg);border:2px solid #9cc0ea;}
+  .mnode.sv h3{color:var(--blue);}
+  .mnode.sme{background:var(--green-bg);border:2px solid #86d19e;}
+  .mnode.sme h3{color:var(--green);}
+  .mnode.q{width:200px;border:3px dashed var(--amber);background:#fffbeb;}
+  .mnode.q .qm{font-size:64px;font-weight:700;color:var(--amber);line-height:1;}
+  .mnode.q p{color:var(--amber);font-weight:650;font-size:16px;}
+  .marr{width:90px;height:3px;background:var(--arrow);position:relative;flex:none;margin:0 10px;}
+  .marr::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid var(--arrow);border-top:8.5px solid transparent;border-bottom:8.5px solid transparent;}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -404,21 +418,37 @@
       </div>
     </div>
     <ol class="agenda compact">
-      <li><a class="ag-link" href="#2" data-go="2">In brief<span class="ag-sub">The whole story on one page</span></a></li>
-      <li><a class="ag-link" href="#3" data-go="3">How our thinking evolved<span class="ag-sub">Since we last met, and who we have engaged</span></a></li>
-      <li><a class="ag-link" href="#4" data-go="4">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
-      <li><a class="ag-link" href="#6" data-go="8">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
-      <li><a class="ag-link" href="#7" data-go="9">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#8" data-go="11">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#9" data-go="12">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#11" data-go="14">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#2" data-go="2">Why we are here<span class="ag-sub">What we are trying to do</span></a></li>
+      <li><a class="ag-link" href="#3" data-go="3">In brief<span class="ag-sub">The whole story on one page</span></a></li>
+      <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and who we have engaged</span></a></li>
+      <li><a class="ag-link" href="#5" data-go="5">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
+      <li><a class="ag-link" href="#7" data-go="9">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
+      <li><a class="ag-link" href="#8" data-go="10">What we looked for<span class="ag-sub">How the five compare</span></a></li>
+      <li><a class="ag-link" href="#9" data-go="12">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#10" data-go="13">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#12" data-go="15">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
 </section>
 
+<section class="slide" data-title="Why we are here">
+  <p class="kicker">1 &middot; Why we are here</p>
+  <h2>Connecting CRS capital to Forest Flavors SMEs</h2>
+  <div class="body">
+    <div class="ml">
+      <div class="mnode sv step" data-step="2"><h3>CRS Social Ventures</h3><p>Capital to invest</p></div>
+      <div class="marr step" data-step="3"></div>
+      <div class="mnode q step" data-step="3"><div class="qm">?</div><p>Who lends?</p></div>
+      <div class="marr step" data-step="3"></div>
+      <div class="mnode sme step" data-step="1"><h3>Forest Flavors SMEs</h3><p>Flagship program</p></div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+
 <section class="slide" data-title="In brief">
-  <p class="kicker">1 &middot; In brief</p>
+  <p class="kicker">2 &middot; In brief</p>
   <h2>We propose to test two partners before any investment decision</h2>
   <p class="sub">The short version. The rest of the deck walks through how we got here.</p>
   <div class="body">
@@ -442,7 +472,7 @@
 </section>
 
 <section class="slide" data-title="How our thinking evolved">
-  <p class="kicker">2 &middot; How our thinking evolved</p>
+  <p class="kicker">3 &middot; How our thinking evolved</p>
   <h2>From three options to a hypothesis we can test</h2>
   <p class="sub">Since this group last met in early October, and who we have engaged at each stage.</p>
   <div class="body">
@@ -467,7 +497,7 @@
 </section>
 
 <section class="slide" data-title="Why this is unusual: the spectrum">
-  <p class="kicker">3 &middot; Why this is unusual</p>
+  <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>We are asking for something in between</h2>
   <p class="sub">Donors usually hire advisors. Investors usually invest in funds. We want to invest returnable capital <em>and</em> stay involved in which SMEs receive it.</p>
   <div class="body">
@@ -501,7 +531,7 @@
 </section>
 
 <section class="slide" data-title="Why this is unusual: four reasons">
-  <p class="kicker">3 &middot; Why this is unusual</p>
+  <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>Why most partners do not do this</h2>
   <p class="sub">Four things make our ask unusual for an experienced lender. They explain much of what we heard on the calls.</p>
   <div class="body">
@@ -517,7 +547,7 @@
 </section>
 
 <section class="slide" data-title="Why this is unusual: who does what" data-parked>
-  <p class="kicker">3 &middot; Why this is unusual</p>
+  <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>Who does what, in each model</h2>
   <p class="sub">In the usual models, the same party that finds the deal also decides on it and lives with the result. Our ask splits them.</p>
   <div class="body">
@@ -561,7 +591,7 @@
 </section>
 
 <section class="slide" data-title="In their words" data-parked>
-  <p class="kicker">3 &middot; Why this is unusual</p>
+  <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>What experienced managers told us</h2>
   <p class="sub">Two of the five shortlisted partners steered us toward investing in their funds instead.</p>
   <div class="body">
@@ -595,7 +625,7 @@
 </section>
 
 <section class="slide" data-title="Everyone we talked to" data-steps="2">
-  <p class="kicker">4 &middot; Who we talked to</p>
+  <p class="kicker">5 &middot; Who we talked to</p>
   <h2>Everyone we talked to</h2>
   <p class="sub">14 organizations, April to November 2026. Five became partnership conversations; the next slide shows why.</p>
   <div class="body">
@@ -651,7 +681,7 @@
 </section>
 
 <section class="slide" data-title="What we looked for">
-  <p class="kicker">5 &middot; What we looked for</p>
+  <p class="kicker">6 &middot; What we looked for</p>
   <h2>How the five compare on what we need</h2>
   <p class="sub">The questions we were asking on every call, made explicit. <span class="confirm">Draft ratings: check</span></p>
   <div class="body">
@@ -666,7 +696,7 @@
 </section>
 
 <section class="slide" data-title="The five we shortlisted" data-parked>
-  <p class="kicker">5 &middot; What we looked for</p>
+  <p class="kicker">6 &middot; What we looked for</p>
   <h2>The five we shortlisted</h2>
   <p class="sub">Compared on trust, cost, local presence and fit with what we are asking.</p>
   <div class="body">
@@ -729,7 +759,7 @@
 </section>
 
 <section class="slide" data-title="Emerging hypothesis">
-  <p class="kicker">6 &middot; Emerging hypothesis</p>
+  <p class="kicker">7 &middot; Emerging hypothesis</p>
   <h2>Our emerging hypothesis: Aceli in Uganda, SIDI in Madagascar</h2>
   <p class="sub">Not an investment decision. We propose to test this with technical teams and country leadership, then do deep due diligence. Two different models, so we learn from both.</p>
   <div class="body">
@@ -769,7 +799,7 @@
 </section>
 
 <section class="slide" data-title="How it could work: Uganda">
-  <p class="kicker">7 &middot; How each could work</p>
+  <p class="kicker">8 &middot; How each could work</p>
   <h2>Uganda: CRS as an investor in Aceli&rsquo;s facility <span class="tag wait upd">Update after Dec 10 call</span></h2>
   <p class="sub">CRS lends to the facility; the facility lends to banks; banks lend to SMEs. Initial thinking from our calls with Aceli.</p>
   <div class="body">
@@ -811,7 +841,7 @@
 </section>
 
 <section class="slide" data-title="How it could work: Madagascar">
-  <p class="kicker">7 &middot; How each could work</p>
+  <p class="kicker">8 &middot; How each could work</p>
   <h2>Madagascar: a CRS facility managed by SIDI</h2>
   <p class="sub">CRS brings the capital and most of the deals; SIDI does the lending. Initial thinking from our Nov 19 call; SIDI is preparing a proposal.</p>
   <div class="body">
@@ -856,7 +886,7 @@
 <section class="slide" data-title="Next steps and questions">
   <div class="qwrap">
     <div>
-      <p class="kicker">8 &middot; Next steps</p>
+      <p class="kicker">9 &middot; Next steps</p>
       <div class="qbig">Questions<span>Process, partners, structures, anything else</span></div>
       <p class="qnote">Our ask of this group: your questions, and your help testing the hypothesis with the regions and country programs.</p>
     </div>
