@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Review: slide 7 options — Forest Flavors team update</title>
+<style>
+  :root{
+    --surface-1:#ffffff;
+    --surface-2:#f3f4f6;
+    --border:#e5e7eb;
+    --border-strong:#d1d5db;
+    --text-primary:#1f2937;
+    --text-secondary:#6b7280;
+    --radius:8px;
+    --arrow:#6b7280;
+    --blue:#185FA5;
+    --blue-bg:#eaf2fe;
+    --teal:#0F766E;
+    --teal-bg:#e6f4f2;
+    --violet:#5B3FA6;
+    --violet-bg:#efebf9;
+    --amber:#B45309;
+    --amber-bg:#fef3c7;
+    --green:#166534;
+    --green-bg:#dcfce7;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:#e9ebef;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text-primary);
+    overflow:hidden;
+  }
+
+  /* ---------- Stage ---------- */
+  #viewport{position:absolute;inset:0 0 52px 0;display:flex;align-items:center;justify-content:center;}
+  #stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none;}
+  .slide{
+    position:absolute;inset:0;
+    background:var(--surface-1);
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.07);
+    padding:48px 64px 56px;
+    display:none;
+    flex-direction:column;
+  }
+  .slide.active{display:flex;}
+  .kicker{font-size:13px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;}
+  h1{font-size:34px;font-weight:650;line-height:1.2;margin:0 0 10px;letter-spacing:-0.01em;}
+  h2{font-size:28px;font-weight:650;line-height:1.25;margin:0 0 6px;letter-spacing:-0.01em;}
+  .sub{font-size:17px;color:var(--text-secondary);line-height:1.5;margin:0 0 24px;max-width:1000px;}
+  .body{flex:1;min-height:0;position:relative;}
+  .foot{
+    position:absolute;left:64px;right:64px;bottom:20px;
+    display:flex;justify-content:space-between;
+    font-size:11px;color:var(--text-secondary);letter-spacing:.02em;
+  }
+  .foot a.home{color:var(--text-secondary);text-decoration:none;}
+  .foot a.home:hover{color:var(--blue);text-decoration:underline;}
+  .foot .pg{margin-left:14px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+  .foot .draft{color:var(--amber);font-weight:600;}
+  .note{font-size:12.5px;color:var(--text-secondary);font-style:italic;}
+  .confirm{display:inline-block;font-size:10.5px;font-weight:600;font-style:normal;color:var(--amber);background:var(--amber-bg);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px;}
+
+  /* Step builds: opacity only, so text stays in the layout */
+  .step{opacity:0;transform:translateY(6px);transition:opacity .35s ease, transform .35s ease;}
+  .step.on{opacity:1;transform:none;}
+  .dim-later.dimmed{opacity:.28;transition:opacity .35s ease;}
+
+  /* Chips */
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;border:1px solid transparent;white-space:nowrap;}
+  .chip.rec{background:var(--green-bg);color:var(--green);border-color:#bbe5c8;}
+  .chip.out{background:var(--surface-2);color:var(--text-secondary);border-color:var(--border-strong);}
+  .chip.offer{background:var(--violet-bg);color:var(--violet);border-color:#d9d0f0;}
+  .chip.crs{background:var(--blue-bg);color:var(--blue);border-color:#c6dbf6;}
+  .tag{display:inline-block;font-size:11px;font-weight:600;border-radius:4px;padding:2px 7px;}
+  .tag.rec{background:var(--green-bg);color:var(--green);}
+  .tag.out{background:var(--surface-2);color:var(--text-secondary);}
+  .tag.no{background:#fde8e8;color:#9b1c1c;}
+  .tag.wait{background:var(--amber-bg);color:var(--amber);}
+
+  /* ---------- Toolbar ---------- */
+  #toolbar{
+    position:absolute;left:0;right:0;bottom:0;height:52px;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 16px;background:var(--surface-1);border-top:1px solid var(--border);
+    font-size:13px;color:var(--text-secondary);
+  }
+  #toolbar .grp{display:flex;align-items:center;gap:8px;}
+  #toolbar button,#toolbar a{
+    font:inherit;font-size:13px;color:var(--text-primary);background:var(--surface-2);
+    border:1px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer;text-decoration:none;
+  }
+  #toolbar button:hover,#toolbar a:hover{background:var(--border);}
+  #counter{min-width:70px;text-align:center;font-variant-numeric:tabular-nums;}
+  #progress{position:absolute;left:0;top:-3px;height:3px;background:var(--blue);transition:width .25s ease;}
+  .hint{font-size:12px;}
+
+  /* ---------- Slide 1: title ---------- */
+  .title-wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;flex:1;align-items:center;}
+  .title-wrap h1{font-size:44px;}
+  .agenda{list-style:none;margin:0;padding:0;counter-reset:ag;border-left:1px solid var(--border);padding-left:36px;}
+  .agenda li{counter-increment:ag;display:flex;gap:16px;align-items:baseline;font-size:18px;padding:8px 0;border-bottom:1px solid var(--border);}
+  .agenda li:last-child{border-bottom:none;}
+  .agenda li::before{content:counter(ag);font-size:13px;font-weight:700;color:var(--blue);width:24px;height:24px;border-radius:50%;background:var(--blue-bg);display:inline-flex;align-items:center;justify-content:center;flex:none;transform:translateY(-2px);}
+  .agenda .ag-link{color:inherit;text-decoration:none;}
+  .agenda .ag-link:hover{color:var(--blue);}
+  .agenda .ag-link:hover .ag-sub{color:var(--text-secondary);}
+  .agenda .ag-sub{display:block;font-size:13px;color:var(--text-secondary);margin-top:2px;}
+  .purpose{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;}
+
+  /* ---------- Slide 2: timeline ---------- */
+  .tl{position:relative;height:100%;}
+  .tl-line{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--border-strong);}
+  .tl-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);}
+  .tl-item{position:relative;}
+  .tl-dot{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--surface-1);border:3px solid var(--blue);}
+  .tl-item.pivot .tl-dot{background:var(--amber);border-color:var(--amber);}
+  .tl-item.now .tl-dot{background:var(--blue);width:22px;height:22px;margin:-11px 0 0 -11px;}
+  .tl-card{position:absolute;left:6px;right:6px;font-size:13px;line-height:1.45;color:var(--text-secondary);}
+  .tl-card b{display:block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.03em;text-transform:uppercase;margin-bottom:3px;}
+  .tl-item.pivot .tl-card b{color:var(--amber);}
+  .tl-card strong{display:block;font-size:15px;color:var(--text-primary);margin-bottom:4px;}
+  .tl-item.up .tl-card{bottom:calc(50% + 22px);}
+  .tl-item.down .tl-card{top:calc(50% + 22px);}
+  .tl-item::after{content:"";position:absolute;left:50%;width:1px;background:var(--border-strong);}
+  .tl-item.up::after{bottom:calc(50% + 10px);height:12px;}
+  .tl-item.down::after{top:calc(50% + 10px);height:12px;}
+  .tl-legend{position:absolute;right:0;top:0;font-size:12px;color:var(--text-secondary);display:flex;gap:16px;}
+  .tl-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;}
+  .tl-legend .lg-m::before{border:2px solid var(--blue);}
+  .tl-legend .lg-p::before{background:var(--amber);}
+
+  /* ---------- Slide 3: roster ---------- */
+  .roster{display:grid;grid-template-columns:1.1fr 1.35fr 1fr;gap:20px;height:100%;}
+  .rcol{border:1px solid var(--border);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;}
+  .rcol.short{border-color:#9cc0ea;background:#f7fafe;}
+  .rcol h3{font-size:15px;margin:0 0 2px;}
+  .rcol .rsub{font-size:12.5px;color:var(--text-secondary);margin:0 0 12px;}
+  .rlist{list-style:none;margin:0;padding:0;}
+  .rlist li{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--border);}
+  .rlist li:last-child{border-bottom:none;}
+  .rlist .when{font-size:12.5px;color:var(--text-secondary);white-space:nowrap;}
+  .rlist .nm{font-weight:500;}
+  .rcount{margin-top:auto;padding-top:12px;font-size:28px;font-weight:700;color:var(--blue);}
+  .rcount small{font-size:13px;font-weight:500;color:var(--text-secondary);margin-left:6px;}
+
+  .roster2{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;height:100%;align-items:start;}
+  .gcol{display:flex;flex-direction:column;gap:14px;}
+  .grp-card{border:1px solid var(--border);border-radius:10px;padding:14px 18px 8px;}
+  .grp-card h3{font-size:14px;margin:0 0 6px;color:var(--text-primary);}
+  .rlist li.nocall .nm{color:var(--text-secondary);font-weight:400;}
+  i.sl{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22a052;margin-right:8px;vertical-align:1px;}
+  .rlist li .nm{display:flex;align-items:center;}
+  .roster2 .rlist li{padding:8px 10px;margin:0 -10px;border-radius:6px;transition:opacity .35s ease, background .35s ease, box-shadow .35s ease;}
+  .roster2 .rlist li .nm{font-size:15.5px;font-weight:450;transition:font-weight .2s;}
+  .slide[data-s="1"] .roster2 li:not(.sl), .slide[data-s="2"] .roster2 li:not(.sl){opacity:.28;}
+  .slide[data-s="1"] .roster2 li.sl .nm, .slide[data-s="2"] .roster2 li.sl .nm{font-weight:700;}
+  .slide[data-s="2"] .roster2 li.rec{background:var(--green-bg);box-shadow:0 0 0 2px #22a052;}
+
+  /* ---------- Slide 4: spectrum ---------- */
+  .spec{position:relative;height:100%;}
+  .poles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+  .pole{padding:0 12px;}
+  .pole h3{font-size:18px;margin:0 0 4px;}
+  .pole p{font-size:13.5px;color:var(--text-secondary);margin:0;line-height:1.45;}
+  .pole.left{text-align:left;}
+  .pole.right{text-align:right;}
+  .pole.mid{text-align:center;}
+  .pole.mid h3{color:var(--amber);}
+  .bar{position:relative;height:16px;border-radius:8px;margin:16px 0 20px;
+       background:linear-gradient(90deg,#c6dbf6 0%,#eef2f7 50%,#d9d0f0 100%);}
+  .bar .midzone{position:absolute;left:33.3%;width:33.4%;top:-6px;bottom:-6px;border:2px solid var(--amber);border-radius:10px;background:rgba(254,243,199,.75);}
+  .zones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .zone{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .zone.mid{align-items:center;}
+  .zone.right{align-items:flex-end;}
+  .pcard{border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--surface-1);width:300px;}
+  .pcard .pn{font-size:15px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .pcard .pd{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.4;}
+  .pcard.rec{border-color:#86d19e;box-shadow:0 0 0 3px var(--green-bg);}
+  .pcard.faded.on{opacity:.6;}
+  .counter-arrow{position:relative;margin:12px 0 0;height:40px;}
+  .counter-arrow .shaft{position:absolute;left:12%;right:4%;top:50%;height:3px;margin-top:-1.5px;background:var(--violet);}
+  .counter-arrow .head{position:absolute;right:2%;top:50%;margin-top:-10px;border-left:18px solid var(--violet);border-top:10px solid transparent;border-bottom:10px solid transparent;}
+  .counter-arrow .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--violet-bg);color:var(--violet);font-size:14px;font-weight:650;padding:6px 14px;border-radius:999px;border:1px solid #d9d0f0;white-space:nowrap;}
+  .spec-note{margin-top:14px;font-size:14px;color:var(--text-primary);background:var(--blue-bg);border-radius:8px;padding:10px 14px;}
+
+  /* ---------- Slide 5: swimlane ---------- */
+  .lanes{display:grid;grid-template-columns:200px repeat(4,1fr);gap:8px;}
+  .lh{font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;padding:0 4px 4px;align-self:end;}
+  .lh.num::before{content:attr(data-n);display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong);color:var(--text-primary);font-size:11px;align-items:center;justify-content:center;margin-right:6px;}
+  .rowh{font-size:15px;font-weight:650;padding:12px 4px;line-height:1.3;}
+  .rowh span{display:block;font-size:12px;font-weight:500;color:var(--text-secondary);margin-top:3px;}
+  .cell{border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.35;border:1px solid var(--border);min-height:76px;}
+  .cell b{display:block;font-size:15px;margin-bottom:2px;}
+  .cell small{color:var(--text-secondary);font-size:12.5px;}
+  .c-crs{background:var(--blue-bg);border-color:#c6dbf6;}
+  .c-crs b{color:var(--blue);}
+  .c-adv{background:var(--teal-bg);border-color:#bfe3dd;}
+  .c-adv b{color:var(--teal);}
+  .c-mgr{background:var(--violet-bg);border-color:#d9d0f0;}
+  .c-mgr b{color:var(--violet);}
+  .c-mix{background:linear-gradient(135deg,var(--blue-bg) 0 50%,var(--teal-bg) 50% 100%);border-color:#c6dbf6;}
+  .c-mix b{color:var(--text-primary);}
+  .lane-row{display:contents;}
+  .ff .rowh{color:var(--amber);}
+  .ff .cell{border-width:2px;}
+  .seam-wrap{position:relative;}
+  .seam{position:absolute;top:-6px;bottom:-6px;left:-7px;width:6px;border-radius:3px;background:var(--amber);}
+  .lane-call{margin-top:18px;display:flex;gap:14px;align-items:stretch;}
+  .lane-call .box{flex:1;border-left:4px solid var(--amber);background:var(--amber-bg);border-radius:6px;padding:10px 14px;font-size:14.5px;line-height:1.45;}
+  .lane-call .box b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);margin-bottom:2px;}
+
+  /* ---------- Slide 6: in their words ---------- */
+  .words{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;height:100%;}
+  .wcard{border:1px solid var(--border);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;}
+  .wcard h3{font-size:18px;margin:0;}
+  .wcard .who{font-size:12.5px;color:var(--text-secondary);margin:2px 0 12px;}
+  .quote{font-size:20px;line-height:1.4;font-weight:500;color:var(--text-primary);border-left:3px solid var(--border-strong);padding:2px 0 2px 14px;margin:0 0 14px;}
+  .reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .reason{background:var(--surface-2);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.4;}
+  .reason b{display:block;font-size:13px;margin-bottom:2px;}
+  .offer{margin-top:auto;border:1px solid #d9d0f0;background:var(--violet-bg);border-radius:8px;padding:10px 14px;font-size:13.5px;line-height:1.45;}
+  .offer b{color:var(--violet);}
+  .same{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);}
+
+  /* ---------- Slide 7: shortlist ---------- */
+  .short5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:100%;}
+  .scard{border:1px solid var(--border);border-radius:10px;padding:14px 14px 12px;display:flex;flex-direction:column;}
+  .scard.rec{border-color:#86d19e;box-shadow:0 0 0 3px var(--green-bg);}
+  .scard h3{font-size:17px;margin:0;}
+  .scard .geo{font-size:12px;color:var(--text-secondary);margin:2px 0 8px;}
+  .scard ul{list-style:none;margin:0;padding:0;}
+  .scard li{font-size:12.5px;line-height:1.38;padding:3px 0 3px 16px;position:relative;}
+  .scard li.p::before{content:"+";position:absolute;left:0;font-weight:700;color:var(--green);}
+  .scard li.m::before{content:"\2013";position:absolute;left:0;font-weight:700;color:#9b1c1c;}
+  .scard .st{min-height:64px;margin-top:auto;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);line-height:1.4;}
+  .scard .st .tag{margin-bottom:4px;}
+
+  /* ---------- Slide 8: recommendation ---------- */
+  .recs{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .rcard{border:2px solid #86d19e;border-radius:12px;padding:18px 22px;background:#fbfefc;}
+  .rcard .cty{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);}
+  .rcard h3{font-size:26px;margin:4px 0 4px;}
+  .rcard .model{font-size:14px;color:var(--text-secondary);margin-bottom:10px;}
+  .rcard ul{margin:0;padding-left:18px;}
+  .rcard li{font-size:15px;line-height:1.45;margin:4px 0;}
+  .notnow{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .nn{border:1px dashed var(--border-strong);border-radius:8px;padding:9px 12px;font-size:12.5px;line-height:1.4;color:var(--text-secondary);}
+  .nn b{display:block;color:var(--text-primary);font-size:13.5px;}
+  .nn-label{margin-top:18px;font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ---------- Slides 9–10: structures ---------- */
+  .struct{display:grid;grid-template-columns:1fr 300px;gap:24px;height:100%;}
+  .flow{position:relative;display:flex;align-items:center;gap:0;}
+  .node{border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-1);padding:12px 14px;width:170px;flex:none;}
+  .node h4{margin:0;font-size:15px;}
+  .node p{margin:3px 0 0;font-size:12.5px;color:var(--text-secondary);line-height:1.35;}
+  .node.crs{background:var(--blue-bg);border-color:#9cc0ea;}
+  .node.crs h4{color:var(--blue);}
+  .node.ptn{background:var(--teal-bg);border-color:#9fd3ca;}
+  .node.ptn h4{color:var(--teal);}
+  .node.sme{background:var(--surface-2);}
+  .link{flex:1;position:relative;height:120px;min-width:90px;}
+  .link .ln{position:absolute;left:4px;right:12px;top:50%;height:2px;background:var(--arrow);}
+  .link .hd{position:absolute;right:4px;top:50%;margin-top:-6px;border-left:10px solid var(--arrow);border-top:6px solid transparent;border-bottom:6px solid transparent;}
+  .link .lt{position:absolute;left:6px;right:6px;bottom:calc(50% + 8px);font-size:12px;line-height:1.3;color:var(--text-primary);text-align:center;}
+  .link .lb{position:absolute;left:6px;right:6px;top:calc(50% + 8px);font-size:11.5px;line-height:1.3;color:var(--text-secondary);text-align:center;}
+  .tranche{margin-top:8px;display:flex;flex-direction:column;border-radius:6px;overflow:hidden;border:1px solid var(--border-strong);font-size:11.5px;}
+  .tranche div{padding:4px 8px;display:flex;justify-content:space-between;}
+  .tranche .sen{background:#f3f4f6;}
+  .tranche .cat{background:var(--blue-bg);color:var(--blue);font-weight:650;}
+  .tranche .fl{background:#e5e7eb;}
+  .side{display:flex;flex-direction:column;gap:12px;}
+  .struct.stack{grid-template-columns:1fr;gap:28px;height:auto;align-content:start;}
+  .struct.stack .side{flex-direction:row;}
+  .struct.stack .side .sbox{flex:1;}
+  .struct.stack .node{width:190px;}
+  .sbox{border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+  .sbox h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);}
+  .sbox ul{margin:0;padding-left:16px;}
+  .sbox li{font-size:13px;line-height:1.4;margin:3px 0;}
+  .sbox.wait{border-color:#f3d58a;background:#fffbeb;}
+  .sbox.wait h4{color:var(--amber);}
+  .upd{display:inline-block;margin-left:10px;vertical-align:6px;}
+  .facts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;}
+  .fact{background:var(--surface-2);border-radius:6px;padding:6px 10px;font-size:12.5px;}
+  .fact b{font-weight:650;}
+
+  .mg{display:flex;flex-direction:column;height:100%;}
+  .pipe{display:flex;gap:10px;margin-bottom:4px;}
+  .pipe .src{font-size:12.5px;border-radius:999px;padding:5px 12px;border:1px solid var(--border-strong);background:var(--surface-1);}
+  .pipe .src.crs{background:var(--blue-bg);border-color:#9cc0ea;color:var(--blue);font-weight:650;}
+  .pipe-lbl{font-size:12px;color:var(--text-secondary);margin:0 0 6px;}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;}
+  .opt{border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;line-height:1.45;}
+  .opt h4{margin:0 0 4px;font-size:14.5px;}
+  .opt.fit{border-color:#86d19e;background:#fbfefc;}
+  .opt .why{display:block;margin-top:6px;font-size:12.5px;color:var(--green);font-weight:600;}
+  .opt .why.neg{color:var(--amber);}
+  .ic{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:11.5px;background:var(--amber-bg);color:var(--amber);border-radius:999px;padding:3px 10px;font-weight:650;white-space:nowrap;}
+
+  /* ---------- Slide 11: questions ---------- */
+  .qwrap{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .qbig{font-size:72px;font-weight:700;letter-spacing:-0.02em;color:var(--text-primary);}
+  .qbig span{display:block;font-size:20px;font-weight:500;color:var(--text-secondary);letter-spacing:0;margin-top:8px;}
+  .next{list-style:none;margin:0;padding:0;border-left:1px solid var(--border);padding-left:32px;}
+  .next li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:15.5px;line-height:1.4;}
+  .next li:last-child{border-bottom:none;}
+  .next li b{font-size:13px;color:var(--blue);font-weight:700;padding-top:2px;}
+
+  .foot .parked{margin-left:14px;color:var(--violet);font-weight:700;}
+
+
+  /* ---------- v2 additions ---------- */
+  .agenda.compact li{font-size:16.5px;padding:6px 0;}
+  .agenda.compact .ag-sub{font-size:12.5px;}
+  .brief{display:grid;grid-template-columns:380px 1fr;gap:36px;height:100%;}
+  .why-box{align-self:start;background:var(--blue-bg);border-radius:12px;padding:20px 24px;}
+  .why-box h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:0 0 10px;}
+  .why-box p{font-size:15.5px;line-height:1.5;margin:0 0 12px;}
+  .brief-list{list-style:none;margin:0;padding:0;counter-reset:bl;}
+  .brief-list li{counter-increment:bl;position:relative;padding:10px 0 10px 44px;border-bottom:1px solid var(--border);}
+  .brief-list li:last-child{border-bottom:none;}
+  .brief-list li::before{content:counter(bl);position:absolute;left:0;top:11px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .brief-list li b{display:block;font-size:17px;}
+  .brief-list li span{display:block;font-size:14px;color:var(--text-secondary);line-height:1.45;margin-top:2px;}
+  .brief-list li.hl{background:var(--green-bg);border-radius:8px;border-bottom-color:transparent;padding-right:12px;}
+  .brief-list li.hl::before{background:#22a052;border-color:#22a052;color:#fff;left:8px;}
+  .brief-list li.hl{padding-left:52px;}
+  .tl-grid.nine{grid-template-columns:repeat(9,1fr);}
+  .tl-line{right:33.3%;}
+  .tl-line.fwd-line{left:66.7%;right:0;background:none;border-top:2px dashed var(--border-strong);height:0;}
+  .tl-item.fwd .tl-dot{border-style:dashed;border-color:var(--teal);}
+  .tl-item.fwd .tl-card b{color:var(--teal);}
+  .tl-legend .lg-f::before{border:2px dashed var(--teal);}
+  .four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .fcard{border:1px solid var(--border);border-radius:12px;padding:20px 20px 18px;}
+  .fcard .fn{width:34px;height:34px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .fcard h3{font-size:18px;margin:0 0 8px;}
+  .fcard p{font-size:15px;line-height:1.5;color:var(--text-secondary);margin:0;}
+  table.crit{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;}
+  .crit th,.crit td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:center;}
+  .crit tbody th,.crit tfoot th{text-align:left;font-weight:650;font-size:14.5px;width:300px;}
+  .crit th span{display:block;font-size:11.5px;font-weight:500;color:var(--text-secondary);margin-top:1px;}
+  .crit thead th{font-size:15px;font-weight:650;vertical-align:bottom;}
+  .crit .hl{background:#f3fbf5;}
+  .crit thead th.hl{border-top:2px solid #86d19e;border-radius:8px 8px 0 0;}
+  .crit td{line-height:1;}
+  i.dot{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;box-sizing:border-box;}
+  i.dot.y{background:#22a052;}
+  i.dot.p{border:2px solid var(--amber);background:linear-gradient(90deg,var(--amber) 50%,transparent 50%);}
+  i.dot.n{border:2px solid #9ca3af;}
+  i.dot.sm{width:12px;height:12px;margin-right:6px;vertical-align:-1px;}
+  .crit td.y{color:#22a052;}
+  .crit td.p{color:var(--amber);}
+  .crit td.n{color:#9ca3af;}
+  .crit tfoot td,.crit tfoot th{border-bottom:none;padding-top:10px;}
+  .crit tfoot td{font-size:13px;}
+  .crit-legend{margin-top:10px;display:flex;gap:18px;font-size:12.5px;color:var(--text-secondary);}
+  .qnote{font-size:15px;line-height:1.5;color:var(--text-secondary);margin-top:22px;max-width:440px;}
+
+  .ml{display:flex;align-items:center;justify-content:center;height:100%;padding-bottom:30px;}
+  .mnode{width:270px;height:170px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex:none;}
+  .mnode h3{font-size:24px;margin:0;line-height:1.2;}
+  .mnode p{font-size:15px;margin:8px 0 0;color:var(--text-secondary);}
+  .mnode.sv{background:var(--blue-bg);border:2px solid #9cc0ea;}
+  .mnode.sv h3{color:var(--blue);}
+  .mnode.sme{background:var(--green-bg);border:2px solid #86d19e;}
+  .mnode.sme h3{color:var(--green);}
+  .mnode.q{width:200px;border:3px dashed var(--amber);background:#fffbeb;}
+  .mnode.q .qm{font-size:64px;font-weight:700;color:var(--amber);line-height:1;}
+  .mnode.q p{color:var(--amber);font-weight:650;font-size:16px;}
+  .marr{width:90px;height:3px;background:var(--arrow);position:relative;flex:none;margin:0 10px;}
+  .marr::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid var(--arrow);border-top:8.5px solid transparent;border-bottom:8.5px solid transparent;}
+
+  .brief2{list-style:none;margin:28px 0 0;padding:0;counter-reset:b2;max-width:1000px;}
+  .brief2 li{counter-increment:b2;position:relative;font-size:22px;line-height:1.35;padding:13px 16px 13px 64px;border-radius:10px;}
+  .brief2 li::before{content:counter(b2);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .brief2 li.hl{background:var(--green-bg);font-weight:650;color:var(--green);}
+  .brief2 li.hl::before{background:#22a052;border-color:#22a052;color:#fff;}
+  .brief-foot{margin:22px 0 0 64px;font-size:15px;color:var(--text-secondary);}
+
+  .tl.six .tl-line{right:0;}
+  .tl-grid.six{grid-template-columns:repeat(6,1fr);}
+  .tl.six .tl-card{text-align:center;}
+  .tl.six .tl-card b{font-size:14px;}
+  .tl.six .tl-card strong{font-size:22px;}
+  .chevs{display:flex;align-items:center;height:100%;padding-bottom:40px;}
+  .chev{flex:1;height:190px;background:var(--teal-bg);color:var(--teal);position:relative;margin-right:-24px;padding:0 40px 0 56px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);}
+  .chev:first-child{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);padding-left:28px;border-radius:12px 0 0 12px;}
+  .chev b{font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  .chev span{font-size:21px;font-weight:650;color:var(--text-primary);line-height:1.3;}
+  .chev.last{margin-right:0;background:var(--surface-2);color:var(--text-secondary);}
+  .chev.last span{color:var(--text-secondary);}
+
+  .spec.big{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .spec.big .pole h3{font-size:26px;}
+  .spec.big .pole p{font-size:17px;margin-top:6px;}
+  .spec.big .bar{height:22px;margin:26px 0 0;}
+  .spec.sit{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .spec.sit .pole h3{font-size:15px;color:var(--text-secondary);}
+  .spec.sit .pole.mid h3{color:var(--amber);}
+  .spec.sit .bar{opacity:.7;margin:10px 0 24px;}
+  .spec.sit .pcard{width:280px;padding:12px 16px;}
+  .spec.sit .pcard .pn{font-size:17px;}
+  .spec.sit .zone{gap:12px;}
+
+  .spec.big .attr{margin-top:14px;}
+  .spec.big .attr span{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);}
+  .spec.big .attr b{display:block;font-size:20px;font-weight:600;margin-top:2px;}
+  .spec.big .pole.mid h3,.spec.big .pole.mid .attr b{color:var(--text-primary);transition:color .35s ease;}
+  .slide[data-s="4"] .spec.big .pole.mid h3,.slide[data-s="4"] .spec.big .pole.mid .attr b{color:var(--amber);}
+
+  .spec3{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .g3{display:grid;grid-template-columns:190px 1fr 1fr 1fr;align-items:center;row-gap:18px;}
+  .g3 h3{font-size:26px;margin:0;text-align:center;}
+  .g3 .rl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);}
+  .g3 .v{font-size:21px;font-weight:600;text-align:center;}
+  .g3 .bar{height:22px;margin:10px 0 0;}
+  .g3 .mid{color:var(--text-primary);transition:color .35s ease;}
+  .slide[data-s="6"] .g3 .mid{color:var(--amber);}
+
+  .spec3{justify-content:flex-start !important;padding:34px 0 0 !important;}
+  .g3 .gone{visibility:hidden;}
+  .g3.lit .mid{color:var(--amber);}
+  .g3 .gz{display:flex;flex-direction:column;align-items:center;gap:8px;align-self:start;}
+  .g3 .gz .pcard{width:290px;padding:8px 14px;}
+  .g3 .gz .pcard .pn{font-size:16px;}
+  .g3 .land{font-size:16px;text-align:center;background:var(--green-bg);color:var(--text-primary);border-radius:8px;padding:9px 14px;}
+  .g3 .land b{color:var(--green);}
+
+  .g3 .pcard.nudge{transform:translateX(-70px);}
+  .g3 .pcard.nudge .pd{font-size:13px;}
+  .whys{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;}
+  .wy{border:1px solid var(--border);border-radius:12px;padding:14px 18px;}
+  .wy b{display:block;font-size:18px;margin-bottom:4px;}
+  .wy span{font-size:15px;color:var(--text-secondary);line-height:1.4;}
+  .wy.trade{background:var(--amber-bg);border-color:#f3d58a;}
+  .wy.trade b{color:var(--amber);}
+
+  /* ---------- Export / print ---------- */
+  body.exporting #viewport{position:static;display:block;}
+  body.exporting #stage{transform:none!important;height:auto;width:1280px;}
+  body.exporting:not(.show-parked) .slide[data-parked]{display:none!important;}
+  body.exporting .slide{display:flex;position:relative;inset:auto;height:720px;margin-bottom:10px;}
+
+  @media print{
+    @page{size:13.333in 7.5in;margin:0;}
+    html,body{height:auto;overflow:visible;background:#fff;}
+    #toolbar{display:none;}
+    #viewport{position:static;display:block;}
+    #stage{transform:none!important;width:1280px;height:auto;zoom:0.999;}
+    .slide{display:flex!important;position:relative;inset:auto;height:720px;border:none;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;}
+    .step{opacity:1!important;transform:none!important;}
+    body:not(.show-parked) .slide[data-parked]{display:none!important;}
+    .dim-later.dimmed{opacity:1!important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+
+  /* ---------- Review: slide 7 options ---------- */
+  .opt{display:inline-block;font-size:11px;font-weight:700;color:var(--violet);background:var(--violet-bg);border-radius:4px;padding:2px 8px;margin-left:8px;letter-spacing:.04em;vertical-align:1px;}
+  .cmp{display:grid;grid-template-columns:240px 1fr 1fr;column-gap:16px;row-gap:12px;margin-top:28px;}
+  .cmp .hd{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);padding:0 22px 4px;}
+  .cmp .hd.ours{color:var(--amber);}
+  .cmp .lbl{font-size:20px;font-weight:600;display:flex;align-items:center;}
+  .cmp .us,.cmp .our{font-size:24px;border-radius:10px;padding:18px 22px;display:flex;align-items:center;}
+  .cmp .us{background:var(--surface-2);color:var(--text-secondary);}
+  .cmp .our{background:var(--amber-bg);color:var(--amber);font-weight:700;}
+  .cmp .our .q{font-size:34px;line-height:1;margin-right:12px;}
+  .cmp .our small{font-size:15px;font-weight:600;opacity:.8;}
+  .vcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);}
+  .vcard svg{max-width:100%;height:auto;}
+  .vcard{border:1px solid var(--border);border-radius:12px;padding:26px 14px 30px;display:flex;flex-direction:column;align-items:center;}
+  .vcard h3{font-size:19px;margin:0 0 14px;text-align:center;align-self:stretch;}
+  .vcard .fn{width:34px;height:34px;border-radius:50%;background:var(--amber-bg);color:var(--amber);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .vbig{display:flex;justify-content:center;align-items:center;height:100%;}
+  svg text{font-family:inherit;}
+  .intro-list{list-style:none;padding:0;margin:32px 0 0;font-size:22px;}
+  .intro-list li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;gap:16px;align-items:baseline;}
+  .intro-list b{color:var(--violet);width:28px;flex:none;}
+  .intro-list span{color:var(--text-secondary);font-size:16px;margin-left:auto;}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+<div id="stage">
+
+<section class="slide" data-title="Review: slide 7 options">
+  <p class="kicker">Review &middot; not part of the deck</p>
+  <h2>Slide 7: three options</h2>
+  <ul class="intro-list">
+    <li><b>1</b>Usual vs. our ask<span>1 slide &middot; 4 clicks</span></li>
+    <li><b>2</b>Four cards with visuals<span>1 slide &middot; 4 clicks</span></li>
+    <li><b>3</b>One reason per slide<span>4 slides &middot; 1 click each</span></li>
+  </ul>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 1: usual vs our ask">
+  <p class="kicker">4 &middot; Why this is unusual<span class="opt">OPTION 1</span></p>
+  <h2>Why most partners do not do this</h2>
+  <div class="body">
+    <div class="cmp">
+      <div></div><div class="hd">Usually</div><div class="hd ours">Our ask</div>
+      <div class="lbl step" data-step="1">Role</div><div class="us step" data-step="1"><span>Investor&nbsp;<em>or</em>&nbsp;advisor</span></div><div class="our step" data-step="1">Both</div>
+      <div class="lbl step" data-step="2">Size</div><div class="us step" data-step="2">$30&ndash;100M fund</div><div class="our step" data-step="2">~$2M per country</div>
+      <div class="lbl step" data-step="3">Deals come from</div><div class="us step" data-step="3">The manager</div><div class="our step" data-step="3">CRS</div>
+      <div class="lbl step" data-step="4">Final call on loans</div><div class="us step" data-step="4">The manager</div><div class="our step" data-step="4"><span class="q">?</span><small>To agree</small></div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 2: cards with visuals">
+  <p class="kicker">4 &middot; Why this is unusual<span class="opt">OPTION 2</span></p>
+  <h2>Why most partners do not do this</h2>
+  <div class="body">
+    <div class="vcards">
+      <div class="vcard step" data-step="1"><div class="fn">1</div><h3>Two roles in one</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="cl220"><circle cx="90" cy="80" r="60"/></clipPath></defs>
+  <circle cx="90" cy="80" r="60" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <circle cx="150" cy="80" r="60" fill="#e6f4f2" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="58" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">Invest</text>
+  <text x="182" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#0F766E">Advise</text>
+  <g><circle cx="150" cy="80" r="60" fill="#fde68a" clip-path="url(#cl220)"/>
+  <text x="120" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">Both</text></g>
+</svg></div>
+      <div class="vcard step" data-step="2"><div class="fn">2</div><h3>Small size</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <line x1="20" y1="140" x2="220" y2="140" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="45" y="30" width="60" height="110" rx="3" fill="#e5e7eb"/>
+  <text x="75" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7280">$30&#8211;100M</text>
+  <text x="75" y="156" text-anchor="middle" font-size="11" fill="#6b7280">Typical fund</text>
+  <g><rect x="135" y="135" width="60" height="5" rx="1.5" fill="#B45309"/>
+  <text x="165" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">~$2M</text>
+  <text x="165" y="156" text-anchor="middle" font-size="11" fill="#B45309">Per country</text></g>
+</svg></div>
+      <div class="vcard step" data-step="3"><div class="fn">3</div><h3>CRS brings the deals</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g><line x1="84" y1="80" x2="150" y2="80" stroke="#B45309" stroke-width="2"/>
+  <path d="M150 74 L158 80 L150 86 Z" fill="#B45309"/>
+  <rect x="94" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="113" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="132" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <text x="120" y="102" text-anchor="middle" font-size="11" fill="#B45309">Deals</text></g>
+</svg></div>
+      <div class="vcard step" data-step="4"><div class="fn">4</div><h3>Who decides?</h3><svg width="220" height="147" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g><text x="120" y="100" text-anchor="middle" font-size="58" font-weight="700" fill="#B45309">?</text>
+  <text x="120" y="130" text-anchor="middle" font-size="11" fill="#B45309">Final call on each loan</text></g>
+</svg></div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 3: Two roles in one">
+  <p class="kicker">4 &middot; Why this is unusual &middot; 1 of 4<span class="opt">OPTION 3</span></p>
+  <h2>Two roles in one</h2>
+  <div class="body"><div class="vbig"><svg width="660" height="440" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="cl660"><circle cx="90" cy="80" r="60"/></clipPath></defs>
+  <circle cx="90" cy="80" r="60" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <circle cx="150" cy="80" r="60" fill="#e6f4f2" stroke="#0F766E" stroke-width="1.5"/>
+  <text x="58" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#185FA5">Invest</text>
+  <text x="182" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#0F766E">Advise</text>
+  <g class="step" data-step="1"><circle cx="150" cy="80" r="60" fill="#fde68a" clip-path="url(#cl660)"/>
+  <text x="120" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#B45309">Both</text></g>
+</svg></div></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 3: Small size">
+  <p class="kicker">4 &middot; Why this is unusual &middot; 2 of 4<span class="opt">OPTION 3</span></p>
+  <h2>Small size</h2>
+  <div class="body"><div class="vbig"><svg width="660" height="440" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <line x1="20" y1="140" x2="220" y2="140" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="45" y="30" width="60" height="110" rx="3" fill="#e5e7eb"/>
+  <text x="75" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="#6b7280">$30&#8211;100M</text>
+  <text x="75" y="156" text-anchor="middle" font-size="11" fill="#6b7280">Typical fund</text>
+  <g class="step" data-step="1"><rect x="135" y="135" width="60" height="5" rx="1.5" fill="#B45309"/>
+  <text x="165" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#B45309">~$2M</text>
+  <text x="165" y="156" text-anchor="middle" font-size="11" fill="#B45309">Per country</text></g>
+</svg></div></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 3: CRS brings the deals">
+  <p class="kicker">4 &middot; Why this is unusual &middot; 3 of 4<span class="opt">OPTION 3</span></p>
+  <h2>CRS brings the deals</h2>
+  <div class="body"><div class="vbig"><svg width="660" height="440" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g class="step" data-step="1"><line x1="84" y1="80" x2="150" y2="80" stroke="#B45309" stroke-width="2"/>
+  <path d="M150 74 L158 80 L150 86 Z" fill="#B45309"/>
+  <rect x="94" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="113" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <rect x="132" y="60" width="11" height="11" rx="2" fill="#B45309"/>
+  <text x="120" y="102" text-anchor="middle" font-size="11" fill="#B45309">Deals</text></g>
+</svg></div></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Option 3: Who decides?">
+  <p class="kicker">4 &middot; Why this is unusual &middot; 4 of 4<span class="opt">OPTION 3</span></p>
+  <h2>Who decides?</h2>
+  <div class="body"><div class="vbig"><svg width="660" height="440" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="58" width="72" height="44" rx="8" fill="#eaf2fe" stroke="#185FA5" stroke-width="1.5"/>
+  <text x="44" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#185FA5">CRS</text>
+  <rect x="160" y="58" width="72" height="44" rx="8" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="196" y="85" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2937">Partner</text>
+  <g class="step" data-step="1"><text x="120" y="100" text-anchor="middle" font-size="58" font-weight="700" fill="#B45309">?</text>
+  <text x="120" y="130" text-anchor="middle" font-size="11" fill="#B45309">Final call on each loan</text></g>
+</svg></div></div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Review page &middot; Slide 7 options &middot; Forest Flavors team update</a><span><span class="draft">REVIEW</span><span class="pg"></span></span></div>
+</section>
+
+</div>
+</div>
+
+<div id="toolbar">
+  <div id="progress"></div>
+  <div class="grp">
+    <a href="index.html">&larr; Contents</a>
+    <span class="hint">&larr; &rarr; or click to advance &middot; F full screen &middot; P show parked slides</span>
+  </div>
+  <div class="grp">
+    <button type="button" id="prevBtn" aria-label="Previous">&lsaquo;</button>
+    <span id="counter">1 / 11</span>
+    <button type="button" id="nextBtn" aria-label="Next">&rsaquo;</button>
+  </div>
+  <div class="grp">
+    <button type="button" id="txtBtn">Download as text</button>
+    <button type="button" id="printBtn">Print / PDF</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var all = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var stage = document.getElementById('stage');
+  var viewport = document.getElementById('viewport');
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+  var showParked = false;
+  function maxOf(el){
+    var m = +el.dataset.steps || 0;
+    el.querySelectorAll('.step').forEach(function(x){ m = Math.max(m, +x.dataset.step || 0); });
+    return m;
+  }
+  all.forEach(function(el){ el._max = maxOf(el); });
+  function vis(){ return all.filter(function(el){ return showParked || !el.hasAttribute('data-parked'); }); }
+  var cur = all[0], s = 0;
+
+  function setStep(el, n){
+    el.dataset.s = n;
+    el.querySelectorAll('.step').forEach(function(x){ x.classList.toggle('on', (+x.dataset.step || 0) <= n); });
+  }
+  function render(){
+    var v = vis();
+    if (v.indexOf(cur) === -1) cur = v[0];
+    var idx = v.indexOf(cur);
+    all.forEach(function(el){ el.classList.toggle('active', el === cur); });
+    setStep(cur, s);
+    v.forEach(function(el, k){
+      var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1;
+      var foot = el.querySelector('.foot > span:last-child');
+      if (foot && el.hasAttribute('data-parked') && !foot.querySelector('.parked')){
+        var b = document.createElement('span'); b.className = 'parked'; b.textContent = 'PARKED'; foot.insertBefore(b, foot.firstChild);
+      }
+    });
+    counter.textContent = (idx + 1) + ' / ' + v.length;
+    progress.style.width = ((idx + 1) / v.length * 100) + '%';
+    var h = '#' + (idx + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  }
+  function next(){
+    var v = vis(), idx = v.indexOf(cur);
+    if (s < cur._max) s++;
+    else if (idx < v.length - 1){ cur = v[idx + 1]; s = 0; }
+    render();
+  }
+  function prev(){
+    var v = vis(), idx = v.indexOf(cur);
+    if (s > 0) s--;
+    else if (idx > 0){ cur = v[idx - 1]; s = cur._max; }
+    render();
+  }
+  function goEl(el){ cur = el; s = 0; render(); }
+
+  function fit(){
+    var w = viewport.clientWidth - 32, h = viewport.clientHeight - 32;
+    stage.style.transform = 'scale(' + Math.min(w / 1280, h / 720) + ')';
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (['ArrowRight','PageDown',' ','Enter'].indexOf(e.key) !== -1){ e.preventDefault(); next(); }
+    else if (['ArrowLeft','PageUp','Backspace'].indexOf(e.key) !== -1){ e.preventDefault(); prev(); }
+    else if (e.key === 'Home'){ goEl(vis()[0]); }
+    else if (e.key === 'End'){ var v = vis(); cur = v[v.length - 1]; s = cur._max; render(); }
+    else if (e.key === 'p' || e.key === 'P'){ showParked = !showParked; document.body.classList.toggle('show-parked', showParked); render(); }
+    else if (e.key === 'f' || e.key === 'F'){
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+      else document.exitFullscreen && document.exitFullscreen();
+    }
+  });
+  viewport.addEventListener('click', function(e){
+    var g = e.target.closest('[data-go]');
+    if (g){ e.preventDefault(); goEl(all[+g.dataset.go - 1]); return; }
+    if (e.target.closest('a,button')) return;
+    var r = viewport.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.25) prev(); else next();
+  });
+  document.getElementById('nextBtn').addEventListener('click', next);
+  document.getElementById('prevBtn').addEventListener('click', prev);
+  document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+
+  document.getElementById('txtBtn').addEventListener('click', function(){
+    var keep = s;
+    document.body.classList.add('exporting');
+    var out = ['Forest Flavors — Review: slide 7 options', 'Exported ' + new Date().toISOString().slice(0,10), ''];
+    vis().forEach(function(el, k){
+      setStep(el, el._max);
+      var foot = el.querySelector('.foot');
+      if (foot) foot.style.display = 'none';
+      var text = el.innerText.replace(/\n{3,}/g, '\n\n').trim();
+      if (foot) foot.style.display = '';
+      out.push('==================== Slide ' + (k + 1) + ': ' + (el.dataset.title || '') + (el.hasAttribute('data-parked') ? ' (parked)' : '') + ' ====================');
+      out.push(text, '');
+    });
+    document.body.classList.remove('exporting');
+    s = keep; render();
+    var blob = new Blob([out.join('\n')], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'review-slide7-options.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('beforeprint', function(){ vis().forEach(function(el, k){ setStep(el, el._max); var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1; }); });
+  window.addEventListener('afterprint', render);
+
+  var h = parseInt(location.hash.slice(1), 10), v0 = vis();
+  if (h >= 1 && h <= v0.length) cur = v0[h - 1];
+  fit(); render();
+})();
+</script>
+</body>
+</html>
