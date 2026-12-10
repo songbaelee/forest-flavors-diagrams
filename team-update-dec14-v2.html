@@ -398,6 +398,18 @@
   .chev.last{margin-right:0;background:var(--surface-2);color:var(--text-secondary);}
   .chev.last span{color:var(--text-secondary);}
 
+  .spec.big{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .spec.big .pole h3{font-size:26px;}
+  .spec.big .pole p{font-size:17px;margin-top:6px;}
+  .spec.big .bar{height:22px;margin:26px 0 0;}
+  .spec.sit{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .spec.sit .pole h3{font-size:15px;color:var(--text-secondary);}
+  .spec.sit .pole.mid h3{color:var(--amber);}
+  .spec.sit .bar{opacity:.7;margin:10px 0 24px;}
+  .spec.sit .pcard{width:280px;padding:12px 16px;}
+  .spec.sit .pcard .pn{font-size:17px;}
+  .spec.sit .zone{gap:12px;}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -442,11 +454,11 @@
       <li><a class="ag-link" href="#3" data-go="3">In brief<span class="ag-sub">The whole story on one page</span></a></li>
       <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and what happens next</span></a></li>
       <li><a class="ag-link" href="#6" data-go="6">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
-      <li><a class="ag-link" href="#8" data-go="10">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
-      <li><a class="ag-link" href="#9" data-go="11">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#10" data-go="13">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#11" data-go="14">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#13" data-go="16">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#9" data-go="11">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
+      <li><a class="ag-link" href="#10" data-go="12">What we looked for<span class="ag-sub">How the five compare</span></a></li>
+      <li><a class="ag-link" href="#11" data-go="14">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#12" data-go="15">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#14" data-go="17">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
@@ -513,32 +525,46 @@
 <section class="slide" data-title="Why this is unusual: the spectrum">
   <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>We are asking for something in between</h2>
-  <p class="sub">Donors usually hire advisors. Investors usually invest in funds. We want to invest returnable capital <em>and</em> stay involved in which SMEs receive it.</p>
   <div class="body">
-    <div class="spec">
+    <div class="spec big">
       <div class="poles">
-        <div class="pole left step" data-step="1"><h3>Hire an advisor</h3><p>How donors usually work. CRS pays the advisor from grants and keeps control. No investment at risk.</p></div>
-        <div class="pole mid step" data-step="2"><h3>Invest and advise</h3><p>What Forest Flavors is asking for. Rarely done.</p></div>
-        <div class="pole right step" data-step="1"><h3>Invest in a fund</h3><p>How investors usually work. The manager decides; CRS gets its money back, with less say.</p></div>
+        <div class="pole left step" data-step="1"><h3>Hire an advisor</h3><p>Grant-funded, no investment risk</p></div>
+        <div class="pole mid step" data-step="2"><h3>Invest and advise</h3><p>Rarely done</p></div>
+        <div class="pole right step" data-step="1"><h3>Invest in a fund</h3><p>Manager decides</p></div>
       </div>
       <div class="bar step" data-step="1"><div class="midzone step" data-step="2"></div></div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Why this is unusual: where the partners sit">
+  <p class="kicker">4 &middot; Why this is unusual</p>
+  <h2>Where the partners sit</h2>
+  <div class="body">
+    <div class="spec sit">
+      <div class="poles">
+        <div class="pole left"><h3>Hire an advisor</h3></div>
+        <div class="pole mid"><h3>Invest and advise</h3></div>
+        <div class="pole right"><h3>Invest in a fund</h3></div>
+      </div>
+      <div class="bar"><div class="midzone"></div></div>
       <div class="zones">
         <div class="zone left">
-          <div class="pcard step" data-step="3"><div class="pn">Miarakap <span class="tag no">Declined</span></div><div class="pd">Our first proposal: a separate account Miarakap manages for CRS</div></div>
-          <div class="pcard step" data-step="3"><div class="pn">I&amp;P acceleration <span class="tag out">Costly</span></div><div class="pd">Run like a program; fees well above a fund&rsquo;s</div></div>
+          <div class="pcard  step" data-step="1"><div class="pn">Miarakap <span class="tag no">Declined</span></div></div>
+          <div class="pcard  step" data-step="1"><div class="pn">I&amp;P acceleration <span class="tag out">Costly</span></div></div>
         </div>
         <div class="zone mid">
-          <div class="pcard rec step" data-step="3"><div class="pn">SIDI <span class="tag rec">Madagascar</span></div><div class="pd">Ring-fenced facility, joint investment committee, CRS sources deals. Has done this before with Ethiquable</div></div>
-          <div class="pcard faded step" data-step="3"><div class="pn">Agri Frontier <span class="tag out">Not now</span></div><div class="pd">Ring-fenced pool in its existing vehicle, CRS seat on the committee</div></div>
+          <div class="pcard rec step" data-step="2"><div class="pn">SIDI <span class="tag rec">Madagascar</span></div></div>
+          <div class="pcard faded step" data-step="2"><div class="pn">Agri Frontier <span class="tag out">Not now</span></div></div>
         </div>
         <div class="zone right">
-          <div class="pcard rec step" data-step="3"><div class="pn">Aceli AMC <span class="tag rec">Uganda</span></div><div class="pd">CRS as an investor in a wholesale facility that lends through banks</div></div>
-          <div class="pcard step" data-step="4" style="border-color:#d9d0f0"><div class="pn">Mitsiry fund <span class="tag" style="background:var(--violet-bg);color:var(--violet)">Miarakap offer</span></div><div class="pd">$50M blended fund; $500K minimum</div></div>
-          <div class="pcard step" data-step="4" style="border-color:#d9d0f0"><div class="pn">ABC Fund <span class="tag" style="background:var(--violet-bg);color:var(--violet)">I&amp;P offer</span></div><div class="pd">Agri-SME debt fund with a Madagascar earmark</div></div>
+          <div class="pcard rec step" data-step="3"><div class="pn">Aceli AMC <span class="tag rec">Uganda</span></div></div>
+          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">Mitsiry fund <span class="tag " style="background:var(--violet-bg);color:var(--violet)">Miarakap offer</span></div></div>
+          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">ABC Fund <span class="tag " style="background:var(--violet-bg);color:var(--violet)">I&amp;P offer</span></div></div>
         </div>
       </div>
       <div class="counter-arrow step" data-step="4"><div class="shaft"></div><div class="head"></div><div class="lbl">Miarakap and I&amp;P both pointed us to their funds</div></div>
-      <div class="spec-note step" data-step="5"><b>For CRS, both are new.</b> In Uganda we give up loan-level control, which is normal for investors but not for us. In Madagascar we try the hybrid with a partner that has done it once before.</div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
