@@ -416,6 +416,15 @@
   .spec.big .pole.mid h3,.spec.big .pole.mid .attr b{color:var(--text-primary);transition:color .35s ease;}
   .slide[data-s="4"] .spec.big .pole.mid h3,.slide[data-s="4"] .spec.big .pole.mid .attr b{color:var(--amber);}
 
+  .spec3{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:40px;}
+  .g3{display:grid;grid-template-columns:190px 1fr 1fr 1fr;align-items:center;row-gap:18px;}
+  .g3 h3{font-size:26px;margin:0;text-align:center;}
+  .g3 .rl{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);}
+  .g3 .v{font-size:21px;font-weight:600;text-align:center;}
+  .g3 .bar{height:22px;margin:10px 0 0;}
+  .g3 .mid{color:var(--text-primary);transition:color .35s ease;}
+  .slide[data-s="4"] .g3 .mid{color:var(--amber);}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -532,13 +541,26 @@
   <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>We are asking for something in between</h2>
   <div class="body">
-    <div class="spec big">
-      <div class="poles">
-        <div class="pole left"><h3 class="step" data-step="1">Hire an advisor</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Grant</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>CRS</b></div></div>
-        <div class="pole mid"><h3 class="step" data-step="1">Invest and advise</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Invested</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>CRS and partner</b></div></div>
-        <div class="pole right"><h3 class="step" data-step="1">Invest in a fund</h3><div class="attr step" data-step="2"><span>CRS money</span><b>Invested</b></div><div class="attr step" data-step="3"><span>Who picks the SMEs</span><b>Fund manager</b></div></div>
+    <div class="spec3">
+      <div class="g3">
+        <div></div>
+        <h3 class="step" data-step="1">Hire an advisor</h3>
+        <h3 class="mid step" data-step="1">Invest and advise</h3>
+        <h3 class="step" data-step="1">Invest in a fund</h3>
+
+        <div class="rl step" data-step="2">CRS money</div>
+        <div class="v step" data-step="2">Grant</div>
+        <div class="v mid step" data-step="2">Invested</div>
+        <div class="v step" data-step="2">Invested</div>
+
+        <div class="rl step" data-step="3">Who picks the SMEs</div>
+        <div class="v step" data-step="3">CRS</div>
+        <div class="v mid step" data-step="3">CRS and partner</div>
+        <div class="v step" data-step="3">Fund manager</div>
+
+        <div></div>
+        <div class="bar step" data-step="1" style="grid-column:2 / span 3"><div class="midzone step" data-step="4"></div></div>
       </div>
-      <div class="bar step" data-step="1"><div class="midzone step" data-step="4"></div></div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
