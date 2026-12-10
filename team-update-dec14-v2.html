@@ -378,6 +378,13 @@
   .marr{width:90px;height:3px;background:var(--arrow);position:relative;flex:none;margin:0 10px;}
   .marr::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid var(--arrow);border-top:8.5px solid transparent;border-bottom:8.5px solid transparent;}
 
+  .brief2{list-style:none;margin:28px 0 0;padding:0;counter-reset:b2;max-width:1000px;}
+  .brief2 li{counter-increment:b2;position:relative;font-size:22px;line-height:1.35;padding:13px 16px 13px 64px;border-radius:10px;}
+  .brief2 li::before{content:counter(b2);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-strong);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .brief2 li.hl{background:var(--green-bg);font-weight:650;color:var(--green);}
+  .brief2 li.hl::before{background:#22a052;border-color:#22a052;color:#fff;}
+  .brief-foot{margin:22px 0 0 64px;font-size:15px;color:var(--text-secondary);}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -450,23 +457,15 @@
 <section class="slide" data-title="In brief">
   <p class="kicker">2 &middot; In brief</p>
   <h2>We propose to test two partners before any investment decision</h2>
-  <p class="sub">The short version. The rest of the deck walks through how we got here.</p>
   <div class="body">
-    <div class="brief">
-      <div class="why-box">
-        <h3>What we are trying to do</h3>
-        <p>Forest Flavors is one of CRS&rsquo;s global flagship programs. Getting finance to its SMEs was not a priority early on.</p>
-        <p>CRS Social Ventures is now being set up to invest across CRS programs, and Forest Flavors is one of the first places it is looking.</p>
-        <p>The question: <b>who could lend CRS capital to Forest Flavors SMEs, with CRS still involved?</b></p>
-      </div>
-      <ol class="brief-list">
-        <li class="step" data-step="1"><b>We talked to 14 organizations and shortlisted five.</b><span>Aceli, SIDI, Miarakap, I&amp;P and Agri Frontier.</span></li>
-        <li class="step" data-step="2"><b>What we are asking for is unusual.</b><span>Invest and advise, in a small facility, with CRS bringing most of the deals.</span></li>
-        <li class="step" data-step="3"><b>Three are not a fit for now.</b><span>Miarakap declined; I&amp;P costs the most and adds a layer between CRS and the SMEs; Agri Frontier is not yet in our two countries.</span></li>
-        <li class="step hl" data-step="4"><b>Emerging hypothesis: Aceli in Uganda, SIDI in Madagascar.</b><span>Two different models: in Uganda CRS influences where the money goes; in Madagascar CRS has more direct control.</span></li>
-        <li class="step" data-step="5"><b>Next: test it.</b><span>First with technical teams and country leadership; then deep due diligence and a specific design for each country.</span></li>
-      </ol>
-    </div>
+    <ol class="brief2">
+      <li class="step" data-step="1">We talked to 14 organizations and shortlisted five</li>
+      <li class="step" data-step="2">Two took themselves out: Miarakap (too complicated) and I&amp;P (cost)</li>
+      <li class="step" data-step="3">Three want to work with us; Agri Frontier is not yet set up in our two countries</li>
+      <li class="step hl" data-step="4">Emerging hypothesis: Aceli in Uganda, SIDI in Madagascar</li>
+      <li class="step" data-step="5">Next: test it with technical teams and country leadership, then deep due diligence</li>
+    </ol>
+    <p class="brief-foot step" data-step="5">The rest of the deck walks through how we got here.</p>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
