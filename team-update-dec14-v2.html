@@ -425,6 +425,15 @@
   .g3 .mid{color:var(--text-primary);transition:color .35s ease;}
   .slide[data-s="6"] .g3 .mid{color:var(--amber);}
 
+  .spec3{justify-content:flex-start !important;padding:34px 0 0 !important;}
+  .g3 .gone{visibility:hidden;}
+  .g3.lit .mid{color:var(--amber);}
+  .g3 .gz{display:flex;flex-direction:column;align-items:center;gap:8px;align-self:start;}
+  .g3 .gz .pcard{width:290px;padding:8px 14px;}
+  .g3 .gz .pcard .pn{font-size:16px;}
+  .g3 .land{font-size:16px;text-align:center;background:var(--green-bg);color:var(--text-primary);border-radius:8px;padding:9px 14px;}
+  .g3 .land b{color:var(--green);}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -570,29 +579,40 @@
   <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>Where the partners sit</h2>
   <div class="body">
-    <div class="spec sit">
-      <div class="poles">
-        <div class="pole left"><h3>Hire an advisor</h3></div>
-        <div class="pole mid"><h3>Invest and advise</h3></div>
-        <div class="pole right"><h3>Invest in a fund</h3></div>
-      </div>
-      <div class="bar"><div class="midzone"></div></div>
-      <div class="zones">
-        <div class="zone left">
+    <div class="spec3">
+      <div class="g3 lit">
+        <div></div>
+        <h3>Hire an advisor</h3>
+        <h3 class="mid">Invest and advise</h3>
+        <h3>Invest in a fund</h3>
+
+        <div class="rl gone">CRS money</div><div class="v gone">&nbsp;</div><div class="v gone">&nbsp;</div><div class="v gone">&nbsp;</div>
+        <div class="rl gone">Who picks</div><div class="v gone">&nbsp;</div><div class="v gone">&nbsp;</div><div class="v gone">&nbsp;</div>
+
+        <div></div>
+        <div class="bar" style="grid-column:2 / span 3"><div class="midzone"></div></div>
+
+        <div></div>
+        <div class="gz">
           <div class="pcard  step" data-step="1"><div class="pn">Miarakap <span class="tag no">Declined</span></div></div>
           <div class="pcard  step" data-step="1"><div class="pn">I&amp;P acceleration <span class="tag out">Costly</span></div></div>
         </div>
-        <div class="zone mid">
+        <div class="gz">
           <div class="pcard rec step" data-step="2"><div class="pn">SIDI <span class="tag rec">Madagascar</span></div></div>
           <div class="pcard faded step" data-step="2"><div class="pn">Agri Frontier <span class="tag out">Not now</span></div></div>
         </div>
-        <div class="zone right">
+        <div class="gz">
           <div class="pcard rec step" data-step="3"><div class="pn">Aceli AMC <span class="tag rec">Uganda</span></div></div>
-          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">Mitsiry fund <span class="tag " style="background:var(--violet-bg);color:var(--violet)">Miarakap offer</span></div></div>
-          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">ABC Fund <span class="tag " style="background:var(--violet-bg);color:var(--violet)">I&amp;P offer</span></div></div>
+          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">Mitsiry fund <span class="tag" style="background:var(--violet-bg);color:var(--violet)">Miarakap offer</span></div></div>
+          <div class="pcard  step" data-step="4" style="border-color:#d9d0f0"><div class="pn">ABC Fund <span class="tag" style="background:var(--violet-bg);color:var(--violet)">I&amp;P offer</span></div></div>
         </div>
+
+        <div></div>
+        <div class="counter-arrow step" data-step="4" style="grid-column:2 / span 3;margin:0"><div class="shaft"></div><div class="head"></div><div class="lbl">Miarakap and I&amp;P both pointed us to their funds</div></div>
+
+        <div></div>
+        <div class="land step" data-step="5" style="grid-column:2 / span 3">We landed in two places: <b>SIDI in the middle</b>, <b>Aceli on the fund side</b></div>
       </div>
-      <div class="counter-arrow step" data-step="4"><div class="shaft"></div><div class="head"></div><div class="lbl">Miarakap and I&amp;P both pointed us to their funds</div></div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
