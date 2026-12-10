@@ -385,6 +385,19 @@
   .brief2 li.hl::before{background:#22a052;border-color:#22a052;color:#fff;}
   .brief-foot{margin:22px 0 0 64px;font-size:15px;color:var(--text-secondary);}
 
+  .tl.six .tl-line{right:0;}
+  .tl-grid.six{grid-template-columns:repeat(6,1fr);}
+  .tl.six .tl-card{text-align:center;}
+  .tl.six .tl-card b{font-size:14px;}
+  .tl.six .tl-card strong{font-size:22px;}
+  .chevs{display:flex;align-items:center;height:100%;padding-bottom:40px;}
+  .chev{flex:1;height:190px;background:var(--teal-bg);color:var(--teal);position:relative;margin-right:-24px;padding:0 40px 0 56px;display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%,40px 50%);}
+  .chev:first-child{clip-path:polygon(0 0,calc(100% - 40px) 0,100% 50%,calc(100% - 40px) 100%,0 100%);padding-left:28px;border-radius:12px 0 0 12px;}
+  .chev b{font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  .chev span{font-size:21px;font-weight:650;color:var(--text-primary);line-height:1.3;}
+  .chev.last{margin-right:0;background:var(--surface-2);color:var(--text-secondary);}
+  .chev.last span{color:var(--text-secondary);}
+
   /* ---------- Export / print ---------- */
   body.exporting #viewport{position:static;display:block;}
   body.exporting #stage{transform:none!important;height:auto;width:1280px;}
@@ -427,13 +440,13 @@
     <ol class="agenda compact">
       <li><a class="ag-link" href="#2" data-go="2">Why we are here<span class="ag-sub">What we are trying to do</span></a></li>
       <li><a class="ag-link" href="#3" data-go="3">In brief<span class="ag-sub">The whole story on one page</span></a></li>
-      <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and who we have engaged</span></a></li>
-      <li><a class="ag-link" href="#5" data-go="5">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
-      <li><a class="ag-link" href="#7" data-go="9">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
-      <li><a class="ag-link" href="#8" data-go="10">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#9" data-go="12">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#10" data-go="13">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#12" data-go="15">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and what happens next</span></a></li>
+      <li><a class="ag-link" href="#6" data-go="6">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
+      <li><a class="ag-link" href="#8" data-go="10">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
+      <li><a class="ag-link" href="#9" data-go="11">What we looked for<span class="ag-sub">How the five compare</span></a></li>
+      <li><a class="ag-link" href="#10" data-go="13">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#11" data-go="14">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#13" data-go="16">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
@@ -472,23 +485,26 @@
 <section class="slide" data-title="How our thinking evolved">
   <p class="kicker">3 &middot; How our thinking evolved</p>
   <h2>From three options to a hypothesis we can test</h2>
-  <p class="sub">Since this group last met in early October, and who we have engaged at each stage.</p>
   <div class="body">
-    <div class="tl">
-      <div class="tl-legend"><span class="lg-m">Done</span><span class="lg-f">Next</span></div>
+    <div class="tl six">
       <div class="tl-line"></div>
-      <div class="tl-line fwd-line"></div>
-      <div class="tl-grid nine">
-        <div class="tl-item up step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Oct 6</b><strong>Three options</strong>This group: hire an advisor, invest in a fund, or invest in Aceli&rsquo;s wholesale facility</div></div>
-        <div class="tl-item down step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Late Oct</b><strong>Five to talk to</strong>Aceli, Miarakap, I&amp;P, SIDI, Agri Frontier</div></div>
-        <div class="tl-item up step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Nov 2</b><strong>Two countries first</strong>Uganda and Madagascar; Tanzania later</div></div>
-        <div class="tl-item down step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Nov 16 &ndash; 30</b><strong>Partner calls</strong>Five first-round calls. We learned why our ask is hard</div></div>
-        <div class="tl-item up step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Late Nov</b><strong>Emerging hypothesis</strong>Aceli in Uganda, SIDI in Madagascar</div></div>
-        <div class="tl-item down now step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Dec 14</b><strong>Today</strong>This group: test the hypothesis with you</div></div>
-        <div class="tl-item up fwd step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>December</b><strong>Region, then countries</strong>Brief the East Africa region; then the Uganda and Madagascar country programs</div></div>
-        <div class="tl-item down fwd step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Jan &ndash; Feb</b><strong>Test the hypothesis</strong>With technical teams and country leadership; Madagascar visit in February</div></div>
-        <div class="tl-item up fwd step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>If supported</b><strong>Due diligence and design</strong>Deep due diligence and a specific design for each country, brought back to you</div></div>
+      <div class="tl-grid six">
+        <div class="tl-item up  step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Oct 6</b><strong>Three options</strong></div></div><div class="tl-item down  step" data-step="1"><div class="tl-dot"></div><div class="tl-card"><b>Late Oct</b><strong>Five partners</strong></div></div><div class="tl-item up  step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Nov 2</b><strong>Two countries</strong></div></div><div class="tl-item down  step" data-step="2"><div class="tl-dot"></div><div class="tl-card"><b>Nov 16 &ndash; 30</b><strong>Partner calls</strong></div></div><div class="tl-item up  step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Late Nov</b><strong>Hypothesis</strong></div></div><div class="tl-item down now step" data-step="3"><div class="tl-dot"></div><div class="tl-card"><b>Dec 14</b><strong>Today</strong></div></div>
       </div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="What happens next">
+  <p class="kicker">3 &middot; How our thinking evolved</p>
+  <h2>What happens next</h2>
+  <div class="body">
+    <div class="chevs">
+      <div class="chev step" data-step="1"><b>December</b><span>Brief region, then countries</span></div>
+      <div class="chev step" data-step="2"><b>Jan &ndash; Feb</b><span>Test with technical teams and country leaders</span></div>
+      <div class="chev step" data-step="3"><b>February</b><span>Madagascar visit</span></div>
+      <div class="chev last step" data-step="4"><b>If supported</b><span>Due diligence and design</span></div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
