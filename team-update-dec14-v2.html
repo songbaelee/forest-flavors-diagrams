@@ -68,6 +68,12 @@
   /* Step builds: opacity only, so text stays in the layout */
   .step{opacity:0;transform:translateY(6px);transition:opacity .35s ease, transform .35s ease;}
   .step.on{opacity:1;transform:none;}
+  /* Title swap: .step.out is visible until its step, then fades out */
+  h2.swap{display:grid;}
+  h2.swap > span{grid-area:1 / 1;}
+  .step.out{opacity:1;transform:none;}
+  .step.out.on{opacity:0;transform:translateY(-6px);}
+  body.exporting .step.out{display:none!important;}
   .dim-later.dimmed{opacity:.28;transition:opacity .35s ease;}
 
   /* Chips */
@@ -491,6 +497,7 @@
     #stage{transform:none!important;width:1280px;height:auto;zoom:0.999;}
     .slide{display:flex!important;position:relative;inset:auto;height:720px;border:none;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;}
     .step{opacity:1!important;transform:none!important;}
+    .step.out{display:none!important;}
     body:not(.show-parked) .slide[data-parked]{display:none!important;}
     .dim-later.dimmed{opacity:1!important;}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -521,11 +528,11 @@
       <li><a class="ag-link" href="#3" data-go="3">In brief<span class="ag-sub">The whole story on one page</span></a></li>
       <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and what happens next</span></a></li>
       <li><a class="ag-link" href="#6" data-go="6">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
-      <li><a class="ag-link" href="#10" data-go="12">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
-      <li><a class="ag-link" href="#11" data-go="13">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#14" data-go="17">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#15" data-go="18">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#17" data-go="20">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#9" data-go="11">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
+      <li><a class="ag-link" href="#10" data-go="12">What we looked for<span class="ag-sub">How the five compare</span></a></li>
+      <li><a class="ag-link" href="#13" data-go="16">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#14" data-go="17">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#16" data-go="19">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
@@ -589,69 +596,35 @@
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
-<section class="slide" data-title="Why this is unusual: two familiar models">
+<section class="slide" data-title="Why this is unusual: two models, and our ask">
   <p class="kicker">4 &middot; Why this is unusual</p>
-  <h2>Two familiar models</h2>
+  <h2 class="swap"><span class="step out" data-step="5">Two familiar models</span><span class="step" data-step="5">We are asking for something in between</span></h2>
   <div class="body">
     <div class="mods">
       <div></div>
       <div class="ct g">Grant</div>
-      <div></div>
+      <div class="ct o step" data-step="5">Our ask</div>
       <div class="ct i">Investment</div>
       <div></div>
       <div class="g"><div class="flow"><span class="nd">Donor</span><span class="ar">grant</span><span class="nd">Implementer</span></div></div>
-      <div></div>
+      <div class="o step" data-step="5"><div class="flow"><span class="nd">CRS</span><span class="ar">invest + advise</span><span class="nd">Partner</span></div></div>
       <div class="i"><div class="flow"><span class="nd">Investor</span><span class="ar">invest</span><span class="nd">Fund</span></div></div>
       <div class="lbl step" data-step="1">Who decides which deals</div>
       <div class="c g step" data-step="1">Donor sets scope</div>
-      <div></div>
+      <div class="c o step" data-step="5">CRS and partner</div>
       <div class="c i step" data-step="1">Fund manager</div>
       <div class="lbl step" data-step="2">Money back</div>
       <div class="c g step" data-step="2">No</div>
-      <div></div>
+      <div class="c o step" data-step="6">Yes</div>
       <div class="c i step" data-step="2">Yes</div>
       <div class="lbl step" data-step="3">Size</div>
       <div class="c g step" data-step="3">Flexible</div>
-      <div></div>
+      <div class="c o step" data-step="7">~$2M per country</div>
       <div class="c i step" data-step="3">$20&ndash;50M minimum</div>
       <div class="lbl step" data-step="4">Costs carried by</div>
       <div class="c g step" data-step="4">One donor</div>
-      <div></div>
+      <div class="c o step" data-step="8">CRS alone</div>
       <div class="c i step" data-step="4">Many investors</div>
-    </div>
-  </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
-</section>
-
-<section class="slide" data-title="Why this is unusual: in between">
-  <p class="kicker">4 &middot; Why this is unusual</p>
-  <h2>We are asking for something in between</h2>
-  <div class="body">
-    <div class="mods">
-      <div></div>
-      <div class="ct g">Grant</div>
-      <div class="ct o step" data-step="1">Our ask</div>
-      <div class="ct i">Investment</div>
-      <div></div>
-      <div class="g"><div class="flow"><span class="nd">Donor</span><span class="ar">grant</span><span class="nd">Implementer</span></div></div>
-      <div class="o step" data-step="1"><div class="flow"><span class="nd">CRS</span><span class="ar">invest + advise</span><span class="nd">Partner</span></div></div>
-      <div class="i"><div class="flow"><span class="nd">Investor</span><span class="ar">invest</span><span class="nd">Fund</span></div></div>
-      <div class="lbl">Who decides which deals</div>
-      <div class="c g">Donor sets scope</div>
-      <div class="c o step" data-step="1">CRS and partner</div>
-      <div class="c i">Fund manager</div>
-      <div class="lbl">Money back</div>
-      <div class="c g">No</div>
-      <div class="c o step" data-step="2">Yes</div>
-      <div class="c i">Yes</div>
-      <div class="lbl">Size</div>
-      <div class="c g">Flexible</div>
-      <div class="c o step" data-step="3">~$2M per country</div>
-      <div class="c i">$20&ndash;50M minimum</div>
-      <div class="lbl">Costs carried by</div>
-      <div class="c g">One donor</div>
-      <div class="c o step" data-step="4">CRS alone</div>
-      <div class="c i">Many investors</div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
