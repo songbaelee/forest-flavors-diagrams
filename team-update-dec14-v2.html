@@ -525,6 +525,56 @@
     .dim-later.dimmed{opacity:1!important;}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   }
+
+  /* ---------- How we narrowed it down (selection over time) ---------- */
+  .selwrap{display:grid;grid-template-columns:290px 1fr;gap:28px;height:100%;padding-top:10px;}
+  .sstrip{display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--border);padding-right:22px;}
+  .sst-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);}
+  .stg .sl-lab{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .stg .sl-lab b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--border-strong);color:#fff;font-size:11.5px;}
+  .stg.cur .sl-lab b{background:var(--blue);}
+  .stg.empty .sl-lab{font-weight:500;color:var(--text-secondary);font-size:14.5px;}
+  .stg .scs{display:flex;flex-wrap:wrap;gap:6px;}
+  .stg .sc{font-size:13px;font-weight:600;border-radius:7px;padding:4px 10px;background:var(--surface-2);color:var(--text-secondary);border:1px solid var(--border);line-height:1.3;}
+  .stg .sc small{display:block;font-size:11px;font-weight:500;}
+  .stg.cur .sc{background:var(--blue-bg);color:var(--blue);border-color:#c6dbf6;}
+  .scount{margin-top:auto;display:flex;align-items:baseline;gap:8px;}
+  .swapn{display:inline-grid;font-size:44px;font-weight:700;color:var(--blue);line-height:1;}
+  .swapn > span{grid-area:1/1;}
+  .swapn{justify-items:end;}
+  .scount small{font-size:14px;color:var(--text-secondary);}
+  .sright{display:flex;flex-direction:column;}
+  .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;}
+  .sg{border:1px solid var(--border);border-radius:10px;padding:12px 14px 10px;}
+  .sg.span2{grid-column:span 2;}
+  .sg h3{font-size:13px;margin:0 0 8px;color:var(--text-secondary);font-weight:650;}
+  .sg ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:6px;}
+  .sg.span2 ul{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .sg li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:500;border:1.5px solid var(--border-strong);border-radius:7px;padding:5px 9px;transition:opacity .4s ease, background .4s ease, border-color .4s ease;}
+  .sg li.nc{border-style:dashed;color:var(--text-secondary);font-weight:400;}
+  .sg li .nm{transition:opacity .4s ease;}
+  .sg li .why{font-size:11.5px;font-weight:600;color:var(--amber);opacity:0;transition:opacity .4s ease;}
+  .sg li .badge{font-size:11px;font-weight:700;color:var(--violet);background:var(--violet-bg);border-radius:4px;padding:1px 6px;opacity:0;transition:opacity .4s ease;}
+  .slegend{margin-top:auto;display:flex;justify-content:flex-end;gap:18px;font-size:12px;color:var(--text-secondary);padding-bottom:6px;}
+  .slegend .lk{display:inline-block;width:18px;height:11px;border:1.5px solid var(--border-strong);border-radius:3px;margin-right:6px;vertical-align:-1px;}
+  .slegend .lk.d{border-style:dashed;}
+  /* dropped earlier: faded on arrival */
+  .sel-3 .out2, .sel-4 .out2, .sel-5 .out2{opacity:.22;}
+  .sel-4 .out3 .nm, .sel-5 .out3 .nm{opacity:.3;}
+  .sel-4 .out3, .sel-5 .out3{border-color:var(--border);}
+  .sel-4 .out3 .why, .sel-5 .out3 .why{opacity:1;}
+  /* dropped at this slide's click */
+  .sel-2[data-s="1"] .out2{opacity:.22;}
+  .sel-3[data-s="1"] .out3 .nm{opacity:.3;}
+  .sel-3[data-s="1"] .out3{border-color:var(--border);}
+  .sel-3[data-s="1"] .out3 .why{opacity:1;}
+  /* survivors */
+  .sel-3 li:not(.out2), .sel-2[data-s="1"] li:not(.out2){font-weight:650;}
+  .sel-3[data-s="1"] li.fin, .sel-4 li.fin, .sel-5 li.fin{background:var(--green-bg);border-color:#22a052;color:var(--green);}
+  .sel-5[data-s="1"] li.cath .badge{opacity:1;}
+  .sel-4 li.fin, .sel-5 li.fin{font-weight:650;}
+  .sel-3[data-s="1"] li.out3, .sel-4 li.out3, .sel-5 li.out3{font-weight:500;}
+  body.exporting .sel .swapn .step.out{display:none!important;}
 </style>
 </head>
 <body>
@@ -553,9 +603,9 @@
       <li><a class="ag-link" href="#6" data-go="6">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
       <li><a class="ag-link" href="#10" data-go="13">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
       <li><a class="ag-link" href="#11" data-go="14">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#12" data-go="16">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#17" data-go="21">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#19" data-go="23">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#15" data-go="21">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#20" data-go="26">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#22" data-go="28">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
@@ -870,7 +920,48 @@
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
-<section class="slide" data-title="Everyone we talked to" data-steps="2">
+<section class="slide sel sel-1" data-title="How we narrowed it down: everyone considered">
+  <p class="kicker">5 &middot; How we narrowed it down</p>
+  <h2>Everyone we considered</h2>
+  <div class="body">
+    <div class="selwrap"><div class="sstrip"><div class="sst-h">What we looked for</div><div class="stg empty"><div class="sl-lab">Everyone we heard of, called or not</div></div><div class="scount"><span class="swapn"><span>25</span></span><small>organizations</small></div></div><div class="sright"><div class="sgrid"><div class="sg intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin cath"><span class="nm">SIDI</span><span class="badge">Catholic roots</span></li><li class="out3"><span class="nm">I&amp;P</span><span class="why">cost</span></li><li class="out2"><span class="nm">CFC / ACT Fund</span></li><li class="out2"><span class="nm">GIF</span></li><li class="out2"><span class="nm">Oikocredit</span></li><li class="out2"><span class="nm">Shared Interest</span></li><li class="nc out2"><span class="nm">Alterfin</span></li><li class="nc out2"><span class="nm">Incofin</span></li><li class="nc out2"><span class="nm">MCE</span></li><li class="nc out2"><span class="nm">Root Capital</span></li><li class="nc out2"><span class="nm">IDH</span></li><li class="nc out2"><span class="nm">Kampani</span></li></ul></div><div class="sg bank "><h3>Wholesale lending through banks</h3><ul><li class="fin"><span class="nm">Aceli Africa</span></li></ul></div><div class="sg local "><h3>Local and regional lenders</h3><ul><li class="out3"><span class="nm">Miarakap</span><span class="why">declined</span></li><li class="out3"><span class="nm">Agri Frontier</span><span class="why">local presence</span></li><li class="out2"><span class="nm">Balloon Ventures</span></li><li class="out2"><span class="nm">Grounded</span></li><li class="nc out2"><span class="nm">Pearl</span></li></ul></div><div class="sg ngo "><h3>NGO models</h3><ul><li class="out2"><span class="nm">Heifer</span></li><li class="out2"><span class="nm">One Acre Fund</span></li><li class="out2"><span class="nm">Corus</span></li><li class="out2"><span class="nm">Mercy Corps</span></li><li class="out2"><span class="nm">Cordaid</span></li></ul></div><div class="sg oth "><h3>Other</h3><ul><li class="out2"><span class="nm">Vula</span></li><li class="out2"><span class="nm">Ecotierra</span></li></ul></div></div><div class="slegend"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></div></div></div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+<section class="slide sel sel-2" data-title="How we narrowed it down: first screens" data-steps="1">
+  <p class="kicker">5 &middot; How we narrowed it down</p>
+  <h2>First screens</h2>
+  <div class="body">
+    <div class="selwrap"><div class="sstrip"><div class="sst-h">What we looked for</div><div class="step" data-step="1"><div class="stg cur"><div class="sl-lab"><b>1</b>Screens</div><div class="scs"><span class="sc">Present in our countries<small>office or portfolio</small></span><span class="sc">Already lends</span><span class="sc">Not a traditional implementer</span></div></div></div><div class="scount"><span class="swapn"><span class="step out" data-step="1">25</span><span class="step" data-step="1">5</span></span><small>organizations</small></div></div><div class="sright"><div class="sgrid"><div class="sg intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin cath"><span class="nm">SIDI</span><span class="badge">Catholic roots</span></li><li class="out3"><span class="nm">I&amp;P</span><span class="why">cost</span></li><li class="out2"><span class="nm">CFC / ACT Fund</span></li><li class="out2"><span class="nm">GIF</span></li><li class="out2"><span class="nm">Oikocredit</span></li><li class="out2"><span class="nm">Shared Interest</span></li><li class="nc out2"><span class="nm">Alterfin</span></li><li class="nc out2"><span class="nm">Incofin</span></li><li class="nc out2"><span class="nm">MCE</span></li><li class="nc out2"><span class="nm">Root Capital</span></li><li class="nc out2"><span class="nm">IDH</span></li><li class="nc out2"><span class="nm">Kampani</span></li></ul></div><div class="sg bank "><h3>Wholesale lending through banks</h3><ul><li class="fin"><span class="nm">Aceli Africa</span></li></ul></div><div class="sg local "><h3>Local and regional lenders</h3><ul><li class="out3"><span class="nm">Miarakap</span><span class="why">declined</span></li><li class="out3"><span class="nm">Agri Frontier</span><span class="why">local presence</span></li><li class="out2"><span class="nm">Balloon Ventures</span></li><li class="out2"><span class="nm">Grounded</span></li><li class="nc out2"><span class="nm">Pearl</span></li></ul></div><div class="sg ngo "><h3>NGO models</h3><ul><li class="out2"><span class="nm">Heifer</span></li><li class="out2"><span class="nm">One Acre Fund</span></li><li class="out2"><span class="nm">Corus</span></li><li class="out2"><span class="nm">Mercy Corps</span></li><li class="out2"><span class="nm">Cordaid</span></li></ul></div><div class="sg oth "><h3>Other</h3><ul><li class="out2"><span class="nm">Vula</span></li><li class="out2"><span class="nm">Ecotierra</span></li></ul></div></div><div class="slegend"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></div></div></div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+<section class="slide sel sel-3" data-title="How we narrowed it down: what separated the five" data-steps="1">
+  <p class="kicker">5 &middot; How we narrowed it down</p>
+  <h2>What separated the five</h2>
+  <div class="body">
+    <div class="selwrap"><div class="sstrip"><div class="sst-h">What we looked for</div><div class="stg"><div class="sl-lab"><b>1</b>Screens</div><div class="scs"><span class="sc">Present in our countries<small>office or portfolio</small></span><span class="sc">Already lends</span><span class="sc">Not a traditional implementer</span></div></div><div class="step" data-step="1"><div class="stg cur"><div class="sl-lab"><b>2</b>What separated the five</div><div class="scs"><span class="sc">Cost</span><span class="sc">Local presence</span><span class="sc">Willing to work this way</span></div></div></div><div class="scount"><span class="swapn"><span class="step out" data-step="1">5</span><span class="step" data-step="1">2</span></span><small>organizations</small></div></div><div class="sright"><div class="sgrid"><div class="sg intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin cath"><span class="nm">SIDI</span><span class="badge">Catholic roots</span></li><li class="out3"><span class="nm">I&amp;P</span><span class="why">cost</span></li><li class="out2"><span class="nm">CFC / ACT Fund</span></li><li class="out2"><span class="nm">GIF</span></li><li class="out2"><span class="nm">Oikocredit</span></li><li class="out2"><span class="nm">Shared Interest</span></li><li class="nc out2"><span class="nm">Alterfin</span></li><li class="nc out2"><span class="nm">Incofin</span></li><li class="nc out2"><span class="nm">MCE</span></li><li class="nc out2"><span class="nm">Root Capital</span></li><li class="nc out2"><span class="nm">IDH</span></li><li class="nc out2"><span class="nm">Kampani</span></li></ul></div><div class="sg bank "><h3>Wholesale lending through banks</h3><ul><li class="fin"><span class="nm">Aceli Africa</span></li></ul></div><div class="sg local "><h3>Local and regional lenders</h3><ul><li class="out3"><span class="nm">Miarakap</span><span class="why">declined</span></li><li class="out3"><span class="nm">Agri Frontier</span><span class="why">local presence</span></li><li class="out2"><span class="nm">Balloon Ventures</span></li><li class="out2"><span class="nm">Grounded</span></li><li class="nc out2"><span class="nm">Pearl</span></li></ul></div><div class="sg ngo "><h3>NGO models</h3><ul><li class="out2"><span class="nm">Heifer</span></li><li class="out2"><span class="nm">One Acre Fund</span></li><li class="out2"><span class="nm">Corus</span></li><li class="out2"><span class="nm">Mercy Corps</span></li><li class="out2"><span class="nm">Cordaid</span></li></ul></div><div class="sg oth "><h3>Other</h3><ul><li class="out2"><span class="nm">Vula</span></li><li class="out2"><span class="nm">Ecotierra</span></li></ul></div></div><div class="slegend"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></div></div></div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+<section class="slide sel sel-4" data-title="How we narrowed it down: what the final two offer" data-steps="1">
+  <p class="kicker">5 &middot; How we narrowed it down</p>
+  <h2>What the final two offer</h2>
+  <div class="body">
+    <div class="selwrap"><div class="sstrip"><div class="sst-h">What we looked for</div><div class="stg"><div class="sl-lab"><b>1</b>Screens</div><div class="scs"><span class="sc">Present in our countries<small>office or portfolio</small></span><span class="sc">Already lends</span><span class="sc">Not a traditional implementer</span></div></div><div class="stg"><div class="sl-lab"><b>2</b>What separated the five</div><div class="scs"><span class="sc">Cost</span><span class="sc">Local presence</span><span class="sc">Willing to work this way</span></div></div><div class="step" data-step="1"><div class="stg cur"><div class="sl-lab"><b>3</b>What the final two offer</div><div class="scs"><span class="sc">System change</span><span class="sc">Business development for CRS</span></div></div></div><div class="scount"><span class="swapn"><span>2</span></span><small>organizations</small></div></div><div class="sright"><div class="sgrid"><div class="sg intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin cath"><span class="nm">SIDI</span><span class="badge">Catholic roots</span></li><li class="out3"><span class="nm">I&amp;P</span><span class="why">cost</span></li><li class="out2"><span class="nm">CFC / ACT Fund</span></li><li class="out2"><span class="nm">GIF</span></li><li class="out2"><span class="nm">Oikocredit</span></li><li class="out2"><span class="nm">Shared Interest</span></li><li class="nc out2"><span class="nm">Alterfin</span></li><li class="nc out2"><span class="nm">Incofin</span></li><li class="nc out2"><span class="nm">MCE</span></li><li class="nc out2"><span class="nm">Root Capital</span></li><li class="nc out2"><span class="nm">IDH</span></li><li class="nc out2"><span class="nm">Kampani</span></li></ul></div><div class="sg bank "><h3>Wholesale lending through banks</h3><ul><li class="fin"><span class="nm">Aceli Africa</span></li></ul></div><div class="sg local "><h3>Local and regional lenders</h3><ul><li class="out3"><span class="nm">Miarakap</span><span class="why">declined</span></li><li class="out3"><span class="nm">Agri Frontier</span><span class="why">local presence</span></li><li class="out2"><span class="nm">Balloon Ventures</span></li><li class="out2"><span class="nm">Grounded</span></li><li class="nc out2"><span class="nm">Pearl</span></li></ul></div><div class="sg ngo "><h3>NGO models</h3><ul><li class="out2"><span class="nm">Heifer</span></li><li class="out2"><span class="nm">One Acre Fund</span></li><li class="out2"><span class="nm">Corus</span></li><li class="out2"><span class="nm">Mercy Corps</span></li><li class="out2"><span class="nm">Cordaid</span></li></ul></div><div class="sg oth "><h3>Other</h3><ul><li class="out2"><span class="nm">Vula</span></li><li class="out2"><span class="nm">Ecotierra</span></li></ul></div></div><div class="slegend"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></div></div></div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+<section class="slide sel sel-5" data-title="How we narrowed it down: one more plus" data-steps="1">
+  <p class="kicker">5 &middot; How we narrowed it down</p>
+  <h2>One more plus</h2>
+  <div class="body">
+    <div class="selwrap"><div class="sstrip"><div class="sst-h">What we looked for</div><div class="stg"><div class="sl-lab"><b>1</b>Screens</div><div class="scs"><span class="sc">Present in our countries<small>office or portfolio</small></span><span class="sc">Already lends</span><span class="sc">Not a traditional implementer</span></div></div><div class="stg"><div class="sl-lab"><b>2</b>What separated the five</div><div class="scs"><span class="sc">Cost</span><span class="sc">Local presence</span><span class="sc">Willing to work this way</span></div></div><div class="stg"><div class="sl-lab"><b>3</b>What the final two offer</div><div class="scs"><span class="sc">System change</span><span class="sc">Business development for CRS</span></div></div><div class="step" data-step="1"><div class="stg cur"><div class="sl-lab"><b>4</b>A plus</div><div class="scs"><span class="sc">Catholic roots</span></div></div></div><div class="scount"><span class="swapn"><span>2</span></span><small>organizations</small></div></div><div class="sright"><div class="sgrid"><div class="sg intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin cath"><span class="nm">SIDI</span><span class="badge">Catholic roots</span></li><li class="out3"><span class="nm">I&amp;P</span><span class="why">cost</span></li><li class="out2"><span class="nm">CFC / ACT Fund</span></li><li class="out2"><span class="nm">GIF</span></li><li class="out2"><span class="nm">Oikocredit</span></li><li class="out2"><span class="nm">Shared Interest</span></li><li class="nc out2"><span class="nm">Alterfin</span></li><li class="nc out2"><span class="nm">Incofin</span></li><li class="nc out2"><span class="nm">MCE</span></li><li class="nc out2"><span class="nm">Root Capital</span></li><li class="nc out2"><span class="nm">IDH</span></li><li class="nc out2"><span class="nm">Kampani</span></li></ul></div><div class="sg bank "><h3>Wholesale lending through banks</h3><ul><li class="fin"><span class="nm">Aceli Africa</span></li></ul></div><div class="sg local "><h3>Local and regional lenders</h3><ul><li class="out3"><span class="nm">Miarakap</span><span class="why">declined</span></li><li class="out3"><span class="nm">Agri Frontier</span><span class="why">local presence</span></li><li class="out2"><span class="nm">Balloon Ventures</span></li><li class="out2"><span class="nm">Grounded</span></li><li class="nc out2"><span class="nm">Pearl</span></li></ul></div><div class="sg ngo "><h3>NGO models</h3><ul><li class="out2"><span class="nm">Heifer</span></li><li class="out2"><span class="nm">One Acre Fund</span></li><li class="out2"><span class="nm">Corus</span></li><li class="out2"><span class="nm">Mercy Corps</span></li><li class="out2"><span class="nm">Cordaid</span></li></ul></div><div class="sg oth "><h3>Other</h3><ul><li class="out2"><span class="nm">Vula</span></li><li class="out2"><span class="nm">Ecotierra</span></li></ul></div></div><div class="slegend"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></div></div></div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Everyone we talked to" data-steps="2" data-parked>
   <p class="kicker">5 &middot; Who we talked to</p>
   <h2>Everyone we talked to</h2>
   <p class="sub">14 organizations, April to November 2026. Five became partnership conversations; the next slide shows why.</p>
@@ -926,7 +1017,7 @@
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
 
-<section class="slide" data-title="What we looked for">
+<section class="slide" data-title="What we looked for" data-parked>
   <p class="kicker">6 &middot; What we looked for</p>
   <h2>How the five compare on what we need</h2>
   <p class="sub">The questions we were asking on every call, made explicit. <span class="confirm">Draft ratings: check</span></p>
