@@ -109,6 +109,12 @@
   .scale{display:block;margin:0 auto;}
   .body.vcenter{display:flex;flex-direction:column;justify-content:center;}
   .howit{display:block;margin:0 auto;}
+  .seqsvg{display:block;margin:0 auto;}
+  .seqcap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:1000px;margin:26px auto 0;}
+  .seqcap div{font-size:18px;line-height:1.3;color:var(--text-primary);background:var(--surface-2);border-radius:10px;padding:14px 16px;}
+  .seqcap b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid var(--border-strong);font-size:13px;margin-right:8px;vertical-align:2px;}
+  .seqcap .bad{background:#fdecec;color:#991b1b;}
+  .seqcap .ours{background:var(--amber-bg);color:var(--amber);font-weight:700;}
   .scale text{font-family:inherit;}
   .scale .beam,.scale .lpan,.scale .rpan{transition:transform .8s cubic-bezier(.34,1.3,.64,1);transform-box:view-box;}
   .scale .beam{transform-origin:590px 120px;}
@@ -530,11 +536,11 @@
       <li><a class="ag-link" href="#3" data-go="3">In brief<span class="ag-sub">The whole story on one page</span></a></li>
       <li><a class="ag-link" href="#4" data-go="4">How our thinking evolved<span class="ag-sub">Since we last met, and what happens next</span></a></li>
       <li><a class="ag-link" href="#6" data-go="6">Why this is unusual<span class="ag-sub">What we are asking partners to do</span></a></li>
-      <li><a class="ag-link" href="#10" data-go="12">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
-      <li><a class="ag-link" href="#11" data-go="13">What we looked for<span class="ag-sub">How the five compare</span></a></li>
-      <li><a class="ag-link" href="#14" data-go="17">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
-      <li><a class="ag-link" href="#15" data-go="18">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
-      <li><a class="ag-link" href="#17" data-go="20">Next steps and questions</a></li>
+      <li><a class="ag-link" href="#11" data-go="13">Who we talked to<span class="ag-sub">14 organizations, five shortlisted</span></a></li>
+      <li><a class="ag-link" href="#12" data-go="14">What we looked for<span class="ag-sub">How the five compare</span></a></li>
+      <li><a class="ag-link" href="#15" data-go="18">Emerging hypothesis<span class="ag-sub">Aceli in Uganda, SIDI in Madagascar</span></a></li>
+      <li><a class="ag-link" href="#16" data-go="19">How each could work<span class="ag-sub">Rough structures and initial thoughts</span></a></li>
+      <li><a class="ag-link" href="#18" data-go="21">Next steps and questions</a></li>
     </ol>
   </div>
   <div class="foot"><span>Forest Flavors &middot; Team update &middot; Dec 14, 2026</span><span class="draft">DRAFT for review</span></div>
@@ -686,6 +692,47 @@
       <div class="c g step" data-step="4">One donor</div>
       <div class="c o step" data-step="8">CRS alone</div>
       <div class="c i step" data-step="4">Many investors</div>
+    </div>
+  </div>
+  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+</section>
+
+<section class="slide" data-title="Why this is unusual: how we got to in between">
+  <p class="kicker">4 &middot; Why this is unusual</p>
+  <h2>How we got to in between</h2>
+  <div class="body vcenter">
+    <svg class="seqsvg" width="1000" height="250" viewBox="0 0 1000 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sqTrack" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b9e0da"/><stop offset="1" stop-color="#bcd5f2"/></linearGradient>
+        <marker id="sqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#185FA5"/></marker>
+      </defs>
+      <text x="100" y="70" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">Hire an advisor</text>
+      <text x="900" y="70" text-anchor="middle" font-size="20" font-weight="700" fill="#185FA5">Invest in a fund</text>
+      <rect x="100" y="150" width="800" height="12" rx="6" fill="url(#sqTrack)"/>
+      <circle cx="100" cy="156" r="9" fill="#0F766E"/><circle cx="900" cy="156" r="9" fill="#185FA5"/>
+      <g class="step" data-step="1"><g class="step out" data-step="4">
+        <line x1="420" y1="118" x2="760" y2="118" stroke="#185FA5" stroke-width="2.5" marker-end="url(#sqArr)"/>
+        <text x="590" y="106" text-anchor="middle" font-size="16" font-style="italic" fill="#185FA5">lending pulls us this way</text>
+      </g></g>
+      <g class="step" data-step="4"><rect x="560" y="145" width="180" height="22" rx="11" fill="#fef3c7" stroke="#B45309" stroke-width="1.5"/></g>
+      <g class="step" data-step="2"><g class="step out" data-step="4">
+        <path d="M900 148 L888 128 A17 17 0 1 1 912 128 Z" fill="#185FA5"/>
+        <text x="900" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CRS</text>
+      </g></g>
+      <g class="step" data-step="3"><g class="step out" data-step="4">
+        <text x="900" y="200" text-anchor="middle" font-size="17" font-weight="700" fill="#b91c1c">&#10005;&#160; no say on loans</text>
+      </g></g>
+      <g class="step" data-step="4">
+        <path d="M650 148 L638 128 A17 17 0 1 1 662 128 Z" fill="#B45309"/>
+        <text x="650" y="121" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">CRS</text>
+        <text x="650" y="200" text-anchor="middle" font-size="18" font-weight="700" fill="#B45309">Our hybrid</text>
+      </g>
+    </svg>
+    <div class="seqcap">
+      <div class="step" data-step="1"><b>1</b>We are focused on lending</div>
+      <div class="step" data-step="2"><b>2</b>So a fund, not an advisor</div>
+      <div class="step bad" data-step="3"><b>3</b>But a fund gives us no say on loans</div>
+      <div class="step ours" data-step="4"><b>4</b>So we want something in between</div>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
