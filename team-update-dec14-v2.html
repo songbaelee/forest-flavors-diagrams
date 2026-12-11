@@ -107,6 +107,8 @@
   .vcards.three{grid-template-columns:repeat(3,minmax(0,1fr));left:60px;right:60px;}
   /* ---------- Balance scale (why we lean to investing) ---------- */
   .scale{display:block;margin:0 auto;}
+  .body.vcenter{display:flex;flex-direction:column;justify-content:center;}
+  .howit{display:block;margin:0 auto;}
   .scale text{font-family:inherit;}
   .scale .beam,.scale .lpan,.scale .rpan{transition:transform .8s cubic-bezier(.34,1.3,.64,1);transform-box:view-box;}
   .scale .beam{transform-origin:590px 120px;}
@@ -599,49 +601,56 @@
 <section class="slide" data-title="Why this is unusual: how two models work">
   <p class="kicker">4 &middot; Why this is unusual</p>
   <h2>Two familiar models</h2>
-  <div class="body">
-    <svg class="howit" width="1100" height="440" viewBox="0 0 1100 440" xmlns="http://www.w3.org/2000/svg">
+  <div class="body vcenter">
+    <svg class="howit" width="1100" height="470" viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="hwArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6b7280"/></marker>
         <marker id="hwArrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#185FA5"/></marker>
       </defs>
       <g class="step" data-step="1">
-        <text x="0" y="61" font-size="17" font-weight="700" fill="#0F766E" letter-spacing="0.5">GRANT/CONTRACT</text>
-        <rect x="190" y="20" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
-        <text x="305" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">USAID</text>
-        <rect x="520" y="20" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
-        <text x="635" y="51" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">Palladium</text>
-        <text x="635" y="73" text-anchor="middle" font-size="14" fill="#0F766E">runs CATALYZE</text>
-        <rect x="850" y="20" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
-        <text x="965" y="61" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">Businesses, investors</text>
-        <line x1="428" y1="54" x2="512" y2="54" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
-        <text x="470" y="44" text-anchor="middle" font-size="14" fill="#6b7280">contract</text>
-        <line x1="758" y1="54" x2="842" y2="54" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
-        <text x="800" y="44" text-anchor="middle" font-size="14" fill="#6b7280">supports</text>
+        <text x="0" y="85" font-size="17" font-weight="700" fill="#0F766E" letter-spacing="0.5">GRANT/CONTRACT</text>
+        <rect x="190" y="44" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
+        <text x="305" y="85" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">USAID</text>
+        <rect x="520" y="44" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
+        <text x="635" y="75" text-anchor="middle" font-size="20" font-weight="700" fill="#0F766E">Palladium</text>
+        <text x="635" y="97" text-anchor="middle" font-size="14" fill="#0F766E">runs CATALYZE</text>
+        <rect x="850" y="44" width="230" height="68" rx="10" fill="#e6f4f2" stroke="#0F766E" stroke-width="2"/>
+        <text x="965" y="85" text-anchor="middle" font-size="19" font-weight="700" fill="#0F766E">Businesses, investors</text>
+        <line x1="428" y1="78" x2="512" y2="78" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
+        <text x="470" y="68" text-anchor="middle" font-size="14" fill="#6b7280">contract</text>
+        <line x1="758" y1="78" x2="842" y2="78" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
+        <text x="800" y="68" text-anchor="middle" font-size="14" fill="#6b7280">supports</text>
       </g>
       <g class="step" data-step="2">
-        <path d="M965 94 C965 166, 305 166, 305 96" fill="none" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 6"/>
-        <rect x="545" y="134" width="180" height="28" rx="14" fill="#fff"/>
-        <text x="635" y="154" text-anchor="middle" font-size="17" font-weight="700" fill="#0F766E">&#10005;&#160; No money back</text>
+        <rect x="240" y="8" width="130" height="26" rx="13" fill="#fff" stroke="#0F766E" stroke-width="1.2" stroke-dasharray="3 3"/><text x="305" y="26" text-anchor="middle" font-size="13.5" font-style="italic" fill="#0F766E">writes the RFP</text>
       </g>
       <g class="step" data-step="3">
-        <text x="0" y="281" font-size="17" font-weight="700" fill="#185FA5" letter-spacing="0.5">INVESTMENT</text>
-        <rect x="190" y="240" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
-        <text x="305" y="281" text-anchor="middle" font-size="19" font-weight="700" fill="#185FA5">Ceniarth</text>
-        <rect x="520" y="240" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
-        <text x="635" y="271" text-anchor="middle" font-size="20" font-weight="700" fill="#185FA5">Azure</text>
-        <text x="635" y="293" text-anchor="middle" font-size="14" fill="#185FA5">picks the loans</text>
-        <rect x="850" y="240" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
-        <text x="965" y="281" text-anchor="middle" font-size="19" font-weight="700" fill="#185FA5">Water providers</text>
-        <line x1="428" y1="274" x2="512" y2="274" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
-        <text x="470" y="264" text-anchor="middle" font-size="14" fill="#6b7280">invests</text>
-        <line x1="758" y1="274" x2="842" y2="274" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
-        <text x="800" y="264" text-anchor="middle" font-size="14" fill="#6b7280">lends</text>
+        <path d="M965 118 C965 190, 305 190, 305 120" fill="none" stroke="#d1d5db" stroke-width="2" stroke-dasharray="6 6"/>
+        <rect x="545" y="158" width="180" height="28" rx="14" fill="#fff"/>
+        <text x="635" y="178" text-anchor="middle" font-size="17" font-weight="700" fill="#0F766E">&#10005;&#160; No money back</text>
       </g>
       <g class="step" data-step="4">
-        <path d="M965 314 C965 386, 305 386, 305 316" fill="none" stroke="#185FA5" stroke-width="2.5" marker-end="url(#hwArrB)"/>
-        <rect x="575" y="354" width="120" height="28" rx="14" fill="#fff"/>
-        <text x="635" y="374" text-anchor="middle" font-size="17" font-weight="700" fill="#185FA5">Repaid</text>
+        <text x="0" y="331" font-size="17" font-weight="700" fill="#185FA5" letter-spacing="0.5">INVESTMENT</text>
+        <rect x="190" y="290" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
+        <text x="305" y="331" text-anchor="middle" font-size="19" font-weight="700" fill="#185FA5">Ceniarth</text>
+        <rect x="520" y="290" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
+        <text x="635" y="321" text-anchor="middle" font-size="20" font-weight="700" fill="#185FA5">Azure</text>
+        <text x="635" y="343" text-anchor="middle" font-size="14" fill="#185FA5">picks the loans</text>
+        <rect x="850" y="290" width="230" height="68" rx="10" fill="#eaf2fe" stroke="#185FA5" stroke-width="2"/>
+        <text x="965" y="331" text-anchor="middle" font-size="19" font-weight="700" fill="#185FA5">Water providers</text>
+        <line x1="428" y1="324" x2="512" y2="324" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
+        <text x="470" y="314" text-anchor="middle" font-size="14" fill="#6b7280">invests</text>
+        <line x1="758" y1="324" x2="842" y2="324" stroke="#6b7280" stroke-width="2" marker-end="url(#hwArr)"/>
+        <text x="800" y="314" text-anchor="middle" font-size="14" fill="#6b7280">lends</text>
+      </g>
+      <g class="step" data-step="5">
+        <rect x="228" y="254" width="153" height="26" rx="13" fill="#fff" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="3 3"/><text x="305" y="272" text-anchor="middle" font-size="13.5" font-style="italic" fill="#185FA5">decides yes or no</text>
+        <rect x="547" y="254" width="176" height="26" rx="13" fill="#fff" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="3 3"/><text x="635" y="272" text-anchor="middle" font-size="13.5" font-style="italic" fill="#185FA5">has its own strategy</text>
+      </g>
+      <g class="step" data-step="6">
+        <path d="M965 364 C965 436, 305 436, 305 366" fill="none" stroke="#185FA5" stroke-width="2.5" marker-end="url(#hwArrB)"/>
+        <rect x="575" y="404" width="120" height="28" rx="14" fill="#fff"/>
+        <text x="635" y="424" text-anchor="middle" font-size="17" font-weight="700" fill="#185FA5">Repaid</text>
       </g>
     </svg>
   </div>
