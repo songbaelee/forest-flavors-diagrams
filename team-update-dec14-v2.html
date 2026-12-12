@@ -613,6 +613,8 @@
   .nw-2.arrived li:not(.nc), .nw-3 li:not(.nc), .nw-4 li.out4, .nw-4 li.fin{background:var(--blue-bg);border-color:#9cc0ea;color:var(--blue);}
   .nw-3.arrived li.out3, .nw-4.arrived li.out4{background:#fff;border-color:var(--border-strong);color:var(--text-primary);}
   .sbox .tradeoff{margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--border);font-size:13.5px;color:var(--amber);}
+  .struct.stack .side .sbox:has(.tradeoff){display:flex;flex-direction:column;}
+  .struct.stack .side .sbox:has(.tradeoff) .tradeoff{margin-top:auto;}
   .qwrap.qsolo{grid-template-columns:1fr;text-align:center;}
   .qsolo .qnote{margin:22px auto 0;font-size:19px;max-width:620px;}
 </style>
