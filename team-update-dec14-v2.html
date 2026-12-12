@@ -615,6 +615,7 @@
   .sbox .tradeoff{margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--border);font-size:13.5px;color:var(--amber);}
   .struct.stack .side .sbox:has(.tradeoff){display:flex;flex-direction:column;}
   .struct.stack .side .sbox:has(.tradeoff) .tradeoff{margin-top:auto;}
+  .sbox .tradeoff.plus{color:var(--green);}
   .qwrap.qsolo{grid-template-columns:1fr;text-align:center;}
   .qsolo .qnote{margin:22px auto 0;font-size:19px;max-width:620px;}
 </style>
@@ -1398,47 +1399,40 @@
 </section>
 
 <section class="slide" data-title="How it could work: Madagascar">
-  <p class="kicker">8 &middot; How each could work</p>
-  <h2>Madagascar: a CRS facility managed by SIDI</h2>
-  <p class="sub">CRS brings the capital and most of the deals; SIDI does the lending. Initial thinking from our Nov 19 call; SIDI is preparing a proposal.</p>
-  <div class="body">
-    <div class="struct">
-      <div class="mg">
-        <p class="pipe-lbl step" data-step="2">Where the deals come from</p>
-        <div class="pipe step" data-step="2">
-          <span class="src crs">Forest Flavors programs (primary)</span>
-          <span class="src">SIDI&rsquo;s Madagascar pipeline</span>
-          <span class="src">Ethiquable&rsquo;s suppliers</span>
-        </div>
-        <div class="flow" style="height:190px">
-          <div class="node crs step" data-step="1"><h4>CRS</h4><p>Social Ventures capital</p></div>
-          <div class="link step" data-step="1"><div class="ln"></div><div class="hd"></div><div class="lt">~$2M to start</div><div class="lb">returned with interest</div></div>
-          <div class="node ptn step" data-step="1" style="width:220px;position:relative"><span class="ic">Joint committee: SIDI + CRS seat</span><h4>SIDI facility</h4><p>Ring-fenced account. SIDI does diligence, disbursement and follow-up</p></div>
-          <div class="link step" data-step="1"><div class="ln"></div><div class="hd"></div><div class="lt">Loans ~$100&ndash;200K</div><div class="lb">working capital</div></div>
-          <div class="node sme step" data-step="1"><h4>Agri-SMEs and co-ops</h4><p>Vanilla, spices and other tree crops</p></div>
-        </div>
-        <div class="opts">
-          <div class="opt fit step" data-step="3"><h4>How the money works</h4>CRS money is lent through the facility, with SIDI co-lending deal by deal where it can. Borrower pays ~5%; SIDI&rsquo;s fee ~2%; ~3% net to CRS.<span class="why">Works even at SIDI&rsquo;s Madagascar limit</span></div>
-          <div class="opt step" data-step="3"><h4>Precedent: Ethiquable</h4>SIDI already runs a facility where a partner brings its suppliers and guarantees 50% of each loan, while SIDI lends and manages. A guarantee is something we can discuss.</div>
+      <p class="kicker">8 &middot; How each could work</p>
+      <h2>Madagascar: a CRS facility managed by SIDI</h2>
+      <p class="sub">CRS brings the capital and most of the deals; SIDI does the lending. Initial thinking from our Nov 19 call.</p>
+      <div class="body">
+        <div class="struct stack">
+          <div>
+            <div class="flow" style="height:210px">
+              <div class="node crs step" data-step="1"><h4>CRS</h4><p>Social Ventures capital</p></div>
+              <div class="link step" data-step="2"><div class="ln"></div><div class="hd"></div><div class="lt">~$2M to start</div><div class="lb">returned with interest</div></div>
+              <div class="node ptn step" data-step="2" style="width:220px;position:relative"><span class="ic">Joint committee: SIDI + CRS seat</span><h4>SIDI facility</h4><p>Ring-fenced account. SIDI does diligence, disbursement and follow-up</p></div>
+              <div class="link step" data-step="3"><div class="ln"></div><div class="hd"></div><div class="lt">Loans ~$100&ndash;200K</div><div class="lb">working capital</div></div>
+              <div class="node sme step" data-step="3"><h4>Agri-SMEs and co-ops</h4><p>Vanilla, spices and other tree crops</p></div>
+            </div>
+            <div class="facts step" data-step="3" style="margin-top:4px">
+              <div class="fact"><b>Terms discussed:</b> ~5% borrower, ~2% SIDI fee, ~3% to CRS</div>
+              <div class="fact"><b>Visit:</b> February, with Jim</div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="sbox step" data-step="4"><h4>CRS levers</h4><ul>
+              <li>Seat on the joint committee</li>
+              <li>Deals from Forest Flavors programs</li>
+              <li>Possible partial guarantee, as with Ethiquable</li>
+            </ul><p class="tradeoff plus"><b>Plus:</b> our money doesn&rsquo;t count toward SIDI&rsquo;s Madagascar limit</p></div>
+            <div class="sbox step" data-step="4"><h4>Where SIDI is</h4><ul>
+              <li>Already runs a similar facility with Ethiquable</li>
+              <li>Near its Madagascar exposure limit</li>
+              <li>Next: shares Ethiquable and FEFISOL terms</li>
+            </ul><p class="tradeoff"><b>Open:</b> how much SIDI co-lends</p></div>
+          </div>
         </div>
       </div>
-      <div class="side">
-        <div class="sbox step" data-step="4" style="border-color:#86d19e;background:#fbfefc"><h4 style="color:var(--green)">Why SIDI&rsquo;s limit helps us</h4><ul>
-          <li>SIDI is near its maximum exposure to Madagascar</li>
-          <li>Lending with our money does not count toward that limit</li>
-          <li>So our capital is additional: it reaches the smaller, riskier spice SMEs SIDI turns down today</li>
-        </ul></div>
-        <div class="sbox step" data-step="4"><h4>Next steps</h4><ul>
-          <li>SIDI shares how the Ethiquable and FEFISOL arrangements work</li>
-          <li>CRS shares SME criteria and the Madagascar pipeline</li>
-          <li>Review the pipeline together to estimate co-lending</li>
-          <li>Visit in February, with Jim</li>
-        </ul></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
-</section>
+      <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
+    </section>
 
 <section class="slide" data-title="Next steps and questions">
   <div class="qwrap qsolo">
