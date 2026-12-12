@@ -584,9 +584,9 @@
   .stp.fut, .stp.next{background:#fff;border-color:var(--border);color:#b8bdc6;}
   .stp.fut .n, .stp.next .n{opacity:0;}
   .stp.cur, .stp.prev{background:var(--blue);color:#fff;}
-  .nw[data-s="1"] .stp.prev{background:var(--surface-2);color:var(--text-secondary);}
-  .nw[data-s="1"] .stp.next{background:var(--blue);color:#fff;border-color:transparent;}
-  .nw[data-s="1"] .stp.next .n{opacity:1;}
+  .nw.arrived .stp.prev{background:var(--surface-2);color:var(--text-secondary);}
+  .nw.arrived .stp.next{background:var(--blue);color:#fff;border-color:transparent;}
+  .nw.arrived .stp.next .n{opacity:1;}
   .ncrit{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
   .ncs{display:inline-grid;font-size:16px;font-weight:600;color:var(--blue);}
   .ncs > span{grid-area:1/1;}
@@ -601,10 +601,14 @@
   .ng.span2 ul{grid-template-columns:repeat(3,minmax(0,1fr));}
   .ng li{font-size:14.5px;font-weight:500;border:1.5px solid var(--border-strong);border-radius:7px;padding:4px 9px;transition:opacity .4s ease,background .4s ease,border-color .4s ease,color .4s ease;}
   .ng li.nc{border-style:dashed;color:var(--text-secondary);font-weight:400;}
-  .nw-3 .nc, .nw-4 .nc, .nw-4 .out3, .nw-2[data-s="1"] .nc, .nw-3[data-s="1"] .out3, .nw-4[data-s="1"] .out4{opacity:.2;}
-  .nw-4 li.out4, .nw-4 li.fin, .nw-3[data-s="1"] li.out4, .nw-3[data-s="1"] li.fin{font-weight:650;}
-  .nw-4[data-s="1"] li.fin{background:var(--green-bg);border-color:#22a052;color:var(--green);}
-  body.exporting .ncs .step.out{display:none!important;}
+  .nw-3 .nc, .nw-4 .nc, .nw-4 .out3, .nw-2.arrived .nc, .nw-3.arrived .out3, .nw-4.arrived .out4{opacity:.2;}
+  .nw-4 li.out4, .nw-4 li.fin, .nw-3.arrived li.out4, .nw-3.arrived li.fin{font-weight:650;}
+  .nw-4.arrived li.fin{background:var(--green-bg);border-color:#22a052;color:var(--green);}
+  .ncs .was, .ncs .now{transition:opacity .4s ease, transform .4s ease;}
+  .ncs .now{opacity:0;transform:translateY(6px);}
+  .nw.arrived .ncs .now{opacity:1;transform:none;}
+  .nw.arrived .ncs .was{opacity:0;transform:translateY(-6px);}
+  body.exporting .ncs .was{display:none!important;}
 </style>
 </head>
 <body>
@@ -958,27 +962,27 @@
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
-<section class="slide nw nw-2" data-title="How we narrowed it down: who we contacted" data-steps="1">
+<section class="slide nw nw-2" data-title="How we narrowed it down: who we contacted">
   <p class="kicker">5 &middot; How we narrowed it down</p>
   <h2>Who we contacted</h2>
   <div class="nstepper"><div class="stp prev"><span class="lab">Everyone</span><span class="n">25</span></div><div class="stp next"><span class="lab">Contacted</span><span class="n">18</span></div><div class="stp fut"><span class="lab">Our options</span><span class="n">5</span></div><div class="stp fut"><span class="lab">Final two</span><span class="n">2</span></div></div>
-  <div class="ncrit"><span class="ncs"><span class="step out" data-step="1">Everyone we heard of, called or not</span><span class="step" data-step="1">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
+  <div class="ncrit"><span class="ncs"><span class="was">Everyone we heard of, called or not</span><span class="now">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
-<section class="slide nw nw-3" data-title="How we narrowed it down: our options" data-steps="1">
+<section class="slide nw nw-3" data-title="How we narrowed it down: our options">
   <p class="kicker">5 &middot; How we narrowed it down</p>
   <h2>Our options</h2>
   <div class="nstepper"><div class="stp done"><span class="lab">Everyone</span><span class="n">25</span></div><div class="stp prev"><span class="lab">Contacted</span><span class="n">18</span></div><div class="stp next"><span class="lab">Our options</span><span class="n">5</span></div><div class="stp fut"><span class="lab">Final two</span><span class="n">2</span></div></div>
-  <div class="ncrit"><span class="ncs"><span class="step out" data-step="1">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span><span class="step" data-step="1">Different countries, different approaches</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
+  <div class="ncrit"><span class="ncs"><span class="was">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span><span class="now">Different countries, different approaches</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
-<section class="slide nw nw-4" data-title="How we narrowed it down: down to two" data-steps="1">
+<section class="slide nw nw-4" data-title="How we narrowed it down: down to two">
   <p class="kicker">5 &middot; How we narrowed it down</p>
   <h2>Down to two</h2>
   <div class="nstepper"><div class="stp done"><span class="lab">Everyone</span><span class="n">25</span></div><div class="stp done"><span class="lab">Contacted</span><span class="n">18</span></div><div class="stp prev"><span class="lab">Our options</span><span class="n">5</span></div><div class="stp next"><span class="lab">Final two</span><span class="n">2</span></div></div>
-  <div class="ncrit"><span class="ncs"><span class="step out" data-step="1">Different countries, different approaches</span><span class="step" data-step="1">Cost &middot; Local presence &middot; Capacity</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
+  <div class="ncrit"><span class="ncs"><span class="was">Different countries, different approaches</span><span class="now">Cost &middot; Local presence &middot; Capacity</span></span><span class="nleg"><span><i class="lk"></i>Spoke with</span><span><i class="lk d"></i>Considered, not called</span></span></div>
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
@@ -1496,12 +1500,18 @@
     el.dataset.s = n;
     el.querySelectorAll('.step').forEach(function(x){ x.classList.toggle('on', (+x.dataset.step || 0) <= n); });
   }
+  var autoT = null, autoEl = null;
   function render(){
     var v = vis();
     if (v.indexOf(cur) === -1) cur = v[0];
     var idx = v.indexOf(cur);
     all.forEach(function(el){ el.classList.toggle('active', el === cur); });
     setStep(cur, s);
+    if (autoEl !== cur){
+      clearTimeout(autoT); autoEl = cur;
+      all.forEach(function(el){ if (el !== cur) el.classList.remove('arrived'); });
+      if (cur.classList.contains('nw')){ cur.classList.remove('arrived'); autoT = setTimeout(function(){ cur.classList.add('arrived'); }, 500); }
+    }
     v.forEach(function(el, k){
       var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1;
       var foot = el.querySelector('.foot > span:last-child');
@@ -1559,6 +1569,7 @@
   document.getElementById('txtBtn').addEventListener('click', function(){
     var keep = s;
     document.body.classList.add('exporting');
+    all.forEach(function(el){ if (el.classList.contains('nw')) el.classList.add('arrived'); });
     var out = ['Forest Flavors — Team update, December 14, 2026 (draft v2)', 'Exported ' + new Date().toISOString().slice(0,10), ''];
     vis().forEach(function(el, k){
       setStep(el, el._max);
@@ -1580,7 +1591,7 @@
   });
 
   window.addEventListener('resize', fit);
-  window.addEventListener('beforeprint', function(){ vis().forEach(function(el, k){ setStep(el, el._max); var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1; }); });
+  window.addEventListener('beforeprint', function(){ all.forEach(function(el){ if (el.classList.contains('nw')) el.classList.add('arrived'); }); vis().forEach(function(el, k){ setStep(el, el._max); var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1; }); });
   window.addEventListener('afterprint', render);
 
   var h = parseInt(location.hash.slice(1), 10), v0 = vis();
