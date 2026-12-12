@@ -596,10 +596,11 @@
   .ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;}
   .ng{border:1px solid var(--border);border-radius:10px;padding:10px 12px 9px;}
   .ng.span2{grid-column:span 2;}
-  .ng h3{font-size:12.5px;margin:0 0 7px;color:var(--text-secondary);font-weight:650;}
-  .ng ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:5px;}
+  .ng h3{font-size:13.5px;margin:0 0 8px;color:var(--text-secondary);font-weight:650;}
+  .ng ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:7px;}
+  .ng.local ul, .ng.ngo ul{grid-template-columns:repeat(2,minmax(0,1fr));}
   .ng.span2 ul{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .ng li{font-size:14.5px;font-weight:500;border:1.5px solid var(--border-strong);border-radius:7px;padding:4px 9px;transition:opacity .4s ease,background .4s ease,border-color .4s ease,color .4s ease;}
+  .ng li{font-size:17px;font-weight:500;border:1.5px solid var(--border-strong);border-radius:7px;padding:6px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .4s ease,background .4s ease,border-color .4s ease,color .4s ease;}
   .nw-3 .nc, .nw-4 .nc, .nw-4 .out3, .nw-2.arrived .nc, .nw-3.arrived .out3, .nw-4.arrived .out4{opacity:.2;}
   .nw-4 li.out4, .nw-4 li.fin, .nw-3.arrived li.out4, .nw-3.arrived li.fin{font-weight:650;}
   .nw-4.arrived li.fin{background:var(--green-bg);border-color:#22a052;color:var(--green);}
@@ -608,6 +609,9 @@
   .nw.arrived .ncs .now{opacity:1;transform:none;}
   .nw.arrived .ncs .was{opacity:0;transform:translateY(-6px);}
   body.exporting .ncs .was{display:none!important;}
+  /* still in the running: blue tint; faded ones go neutral */
+  .nw-2.arrived li:not(.nc), .nw-3 li:not(.nc), .nw-4 li.out4, .nw-4 li.fin{background:var(--blue-bg);border-color:#9cc0ea;color:var(--blue);}
+  .nw-3.arrived li.out3, .nw-4.arrived li.out4{background:#fff;border-color:var(--border-strong);color:var(--text-primary);}
 </style>
 </head>
 <body>
@@ -957,7 +961,7 @@
   <p class="kicker">5 &middot; How we narrowed it down</p>
   <h2>Everyone we considered</h2>
   <div class="nstepper"><div class="stp cur"><span class="lab">Everyone</span><span class="n">25</span></div><div class="stp fut"><span class="lab">Contacted</span><span class="n">18</span></div><div class="stp fut"><span class="lab">Our options</span><span class="n">5</span></div><div class="stp fut"><span class="lab">Final two</span><span class="n">2</span></div></div>
-  <div class="ncrit"><span class="ncs"><span>Everyone we heard of, called or not</span></span></div>
+  <div class="ncrit"><span class="ncs"><span>Starting list</span></span></div>
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
@@ -965,7 +969,7 @@
   <p class="kicker">5 &middot; How we narrowed it down</p>
   <h2>Who we contacted</h2>
   <div class="nstepper"><div class="stp prev"><span class="lab">Everyone</span><span class="n">25</span></div><div class="stp next"><span class="lab">Contacted</span><span class="n">18</span></div><div class="stp fut"><span class="lab">Our options</span><span class="n">5</span></div><div class="stp fut"><span class="lab">Final two</span><span class="n">2</span></div></div>
-  <div class="ncrit"><span class="ncs"><span class="was">Everyone we heard of, called or not</span><span class="now">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span></span></div>
+  <div class="ncrit"><span class="ncs"><span class="was">Starting list</span><span class="now">Geographic overlap &middot; Lending track record &middot; Perceived flexibility</span></span></div>
   <div class="body"><div class="ngrid"><div class="ng intl span2"><h3>International impact lenders and investors</h3><ul><li class="fin">SIDI</li><li class="out4">I&amp;P</li><li class="out3">CFC / ACT Fund</li><li class="out3">GIF</li><li class="out3">Oikocredit</li><li class="out3">Shared Interest</li><li class="nc">Alterfin</li><li class="nc">Incofin</li><li class="nc">MCE</li><li class="nc">Root Capital</li><li class="nc">IDH</li><li class="nc">Kampani</li></ul></div><div class="ng bank "><h3>Wholesale lending through banks</h3><ul><li class="fin">Aceli Africa</li></ul></div><div class="ng local "><h3>Local and regional lenders</h3><ul><li class="out4">Miarakap</li><li class="out4">Agri Frontier</li><li class="out3">Balloon Ventures</li><li class="out3">Grounded</li><li class="nc">Pearl</li></ul></div><div class="ng ngo "><h3>NGO models</h3><ul><li class="out3">Heifer</li><li class="out3">One Acre Fund</li><li class="out3">Corus</li><li class="out3">Mercy Corps</li><li class="out3">Cordaid</li></ul></div><div class="ng oth "><h3>Other</h3><ul><li class="out3">Vula</li><li class="out3">Ecotierra</li></ul></div></div></div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="draft">DRAFT</span><span class="pg"></span></span></div>
 </section>
@@ -1509,7 +1513,7 @@
     if (autoEl !== cur){
       clearTimeout(autoT); autoEl = cur;
       all.forEach(function(el){ if (el !== cur) el.classList.remove('arrived'); });
-      if (cur.classList.contains('nw')){ cur.classList.remove('arrived'); autoT = setTimeout(function(){ cur.classList.add('arrived'); }, 500); }
+      if (cur.classList.contains('nw')){ cur.classList.remove('arrived'); var el = cur; requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (autoEl === el) el.classList.add('arrived'); }); }); }
     }
     v.forEach(function(el, k){
       var pg = el.querySelector('.pg'); if (pg) pg.textContent = k + 1;
