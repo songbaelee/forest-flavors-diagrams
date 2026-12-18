@@ -313,6 +313,15 @@
   .pstrip h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);}
   .pstrip ul{margin:0;padding-left:18px;} .pstrip li{font-size:15px;line-height:1.5;}
   .psrc{margin:0;font-size:11.5px;color:var(--text-secondary);}
+  .prof{gap:14px;}
+  .pboxes{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch;}
+  .pnames{margin:0;font-size:13.5px;line-height:1.55;color:var(--text-primary);}
+  .pline{margin:-4px 0 0;font-size:13px;color:var(--text-secondary);}
+  .pline b{color:var(--text-primary);}
+  .pgroups{display:grid;grid-template-columns:1fr 3fr;gap:16px;}
+  .pgl{margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);}
+  .ptiles.one{grid-template-columns:1fr;} .ptiles.three{grid-template-columns:repeat(3,1fr);}
+  .pg1 .pt{background:var(--surface-2);}
 
   .cpstrip{margin-top:16px;border:1px solid var(--border);border-radius:10px;padding:10px 22px 12px;background:var(--surface-2);}
   .cpstrip h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);}
@@ -1470,9 +1479,13 @@
   <div class="body">
     <div class="prof">
       <div class="ppills"><span class="pp"><b>Launched:</b> September 2020</span><span class="pp"><b>Countries:</b> Kenya, Rwanda, Tanzania, Uganda, Zambia</span></div>
-      <div class="ptiles"><div class="pt"><div class="pn">$440M</div><div class="pl">capital mobilized</div></div><div class="pt"><div class="pn">4,791</div><div class="pl">loans supported, worth $392M</div></div><div class="pt"><div class="pn">2.3M</div><div class="pl">farmers and workers impacted</div></div><div class="pt"><div class="pn">700</div><div class="pl">agri-SMEs given technical assistance</div></div></div>
-      <div class="pstrip"><h4>Who they are</h4><ul><li>Covers part of lenders&rsquo; losses (2&ndash;9% first loss) on agri-SME loans of $10K&ndash;$1.75M</li><li>Bonus payments for loans that reach smallholder farmers, women and youth</li><li>Funded by bilateral and philanthropic donors</li></ul></div>
-      <p class="psrc">Sources: aceliafrica.org (Nov 2026); OECD blended finance case study; Aceli careers page (countries); UNCDF (nonprofit status)</p>
+      <div class="ptiles"><div class="pt"><div class="pn">$440M</div><div class="pl">capital mobilized</div></div><div class="pt"><div class="pn">55</div><div class="pl">lenders since 2020, 11 of them in Uganda</div></div><div class="pt"><div class="pn">2.3M</div><div class="pl">farmers and workers impacted</div></div><div class="pt"><div class="pn">$100M+</div><div class="pl">in donor commitments (Sept 2025)</div></div></div>
+      <p class="pline"><b>Lenders in Uganda:</b> Absa &middot; Balloon Ventures &middot; Centenary Bank &middot; dfcu Bank &middot; Equity &middot; FACTS &middot; Finance Trust Bank &middot; FINCA &middot; MANGO Fund &middot; Opportunity Bank &middot; PostBank</p>
+      <div class="pboxes">
+        <div class="pstrip"><h4>How it works</h4><ul><li>First-loss reserve of 2&ndash;9% of each loan ($10K&ndash;$1.75M): the higher end for first-time borrowers and high-impact loans</li><li>Origination incentives of up to $10K per loan, for smaller loans</li></ul></div>
+        <div class="pstrip"><h4>Funders, past and current</h4><p class="pnames">Cartier Philanthropy &middot; Dutch Ministry of Foreign Affairs &middot; Ezrah Charitable Trust &middot; Gates Foundation &middot; GIZ &middot; Global Affairs Canada &middot; IKEA Foundation &middot; Mulago Foundation &middot; Norad &middot; Pilot House Philanthropy &middot; Swiss SDC &middot; UK FCDO &middot; UNCDF &middot; USAID</p></div>
+      </div>
+      <p class="psrc">Sources: aceliafrica.org and its lending-partners page (Dec 2026); Aceli overview (2024), ESG policy summary (Jan 2026) and Y5 Learning Report (2026); OECD blended finance case study (Sept 2025); Aceli careers page (countries); UNCDF (nonprofit status)</p>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="pg"></span></span></div>
@@ -1485,9 +1498,15 @@
   <div class="body">
     <div class="prof">
       <div class="ppills"><span class="pp"><b>Founded:</b> 1983, by CCFD-Terre Solidaire</span><span class="pp"><b>Based in:</b> France</span></div>
-      <div class="ptiles"><div class="pt"><div class="pn">~$64M</div><div class="pl">portfolio, end of 2025</div></div><div class="pt"><div class="pn">126</div><div class="pl">partners in 33 countries</div></div><div class="pt"><div class="pn">41</div><div class="pl">farmer organizations and SMEs; 58% of 2025 disbursements</div></div><div class="pt"><div class="pn">2,079</div><div class="pl">shareholders, mostly individuals</div></div></div>
-      <div class="pstrip"><h4>Who they are</h4><ul><li><b>Catholic roots:</b> founded by CCFD-Terre Solidaire; the CCFD and religious congregations hold about a quarter of its capital</li><li>Regional office in Madagascar</li><li>Also manages the FEFISOL II and Soluti funds (Soluti covers East Africa)</li></ul></div>
-      <p class="psrc">Source: SIDI Annual Report 2025. &euro;1 = $1.175 (ECB, Dec 31, 2025)</p>
+      <div class="pgroups">
+        <div class="pg1"><p class="pgl">Capital</p><div class="ptiles one"><div class="pt"><div class="pn">2,079</div><div class="pl">shareholders, mostly individuals; &euro;35.8M (~$42M) of capital</div></div></div></div>
+        <div class="pg3"><p class="pgl">Portfolio</p><div class="ptiles three"><div class="pt"><div class="pn">~$64M</div><div class="pl">portfolio, end of 2025</div></div><div class="pt"><div class="pn">126</div><div class="pl">partners in 33 countries</div></div><div class="pt"><div class="pn">41</div><div class="pl">of them farmer organizations and SMEs; 58% of 2025 disbursements</div></div></div></div>
+      </div>
+      <div class="pboxes">
+        <div class="pstrip"><h4>Who they are</h4><ul><li>Regional office in Madagascar</li><li>Also manages the FEFISOL II and Soluti funds (Soluti covers East Africa)</li></ul></div>
+        <div class="pstrip"><h4>About CCFD-Terre Solidaire</h4><ul><li>France&rsquo;s Catholic committee against hunger and for development, founded in 1961 by French Catholic Church movements</li><li>Member of CIDSE, the network of Catholic development agencies that includes Cordaid and CAFOD</li><li>Created SIDI in 1983; holds 7.8% of its capital, alongside religious congregations at 18.5%</li></ul></div>
+      </div>
+      <p class="psrc">Sources: SIDI Annual Report 2025; CCFD-Terre Solidaire; CIDSE. &euro;1 = $1.175 (ECB, Dec 31, 2025)</p>
     </div>
   </div>
   <div class="foot"><a class="home" href="#1" data-go="1">&#8617; Agenda &middot; Forest Flavors &middot; Team update &middot; Dec 14, 2026</a><span><span class="pg"></span></span></div>
